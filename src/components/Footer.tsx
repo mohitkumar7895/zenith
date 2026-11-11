@@ -67,7 +67,17 @@ export default function Footer() {
             <div className="space-y-2 sm:space-y-3 text-xs text-slate-400">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>Office: Bidhuna Road, Bharthana, Etawah, UP</span>
+                <div>
+                  <span>Office: Bidhuna Road, Bharthana, Etawah, UP</span>
+                  <a
+                    href="https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-[11px] text-amber-400 hover:text-amber-300 font-medium transition-colors mt-0.5"
+                  >
+                    📍 View on Google Maps →
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />

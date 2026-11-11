@@ -119,7 +119,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
   const pageTitle = `Best Website & App Development Company in ${district.name}, ${district.state} | Zenith`;
-  const pageDesc = `Top software agency in ${district.name}, ${district.state}. Custom Next.js websites, mobile apps, CRM, ERP & SEO. ₹4,999 onwards. 100% code ownership. Call +91 7895094129 / +91 9193648939.`;
+  const pageDesc = `Top software agency in ${district.name}, ${district.state}. Custom Next.js websites, mobile apps, CRM, ERP & SEO. Fast 3-7 days delivery, 100% code ownership. Call +91 7895094129 / +91 9193648939.`;
 
   const localizedKeywords = [
     `Website Development Company in ${district.name}`,

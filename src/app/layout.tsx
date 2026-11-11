@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | Zenith Web Works',
   },
   description:
-    'Top custom website & Android mobile app development company. Websites starting at ₹4,999 with 3-7 day delivery & 100% source code ownership. Call or WhatsApp +91 7895094129 / +91 9193648939 for instant free quotation!',
+    'Top custom website & Android mobile app development company. Fast 3-7 day delivery, free 1-year hosting & 100% source code ownership. Call or WhatsApp +91 7895094129 / +91 9193648939 for instant free quotation!',
   keywords: [
     'Zenith Web Works',
     'Website Development Company in India',
@@ -41,6 +41,18 @@ export const metadata: Metadata = {
     'Zenith Web Works Contact Number',
     'Website Development Helpline 7895094129',
     'Software Developer UP Bihar Delhi Phone Number',
+    'Website Banane Ke Liye Kisse Sampark Karein',
+    'Kam Kharch Me Website Banane Wale',
+    'Coaching Institute Website Developer',
+    'School Website Development Agency',
+    'Hospital Clinic Doctor Website Design',
+    'Online Shopping Store Developer India',
+    'Shopify and Custom Ecommerce Web App',
+    'Website Designer in Etawah UP',
+    'Software Company in Etawah Bharthana',
+    'Best Web Developer Near Me',
+    'Affordable Web Design for Small Business',
+    'Website Developer Phone Number 7895094129',
   ],
   authors: [{ name: 'Zenith Web Works', url: siteUrl }],
   creator: 'Zenith Web Works',
@@ -49,6 +61,9 @@ export const metadata: Metadata = {
     email: true,
     address: true,
     telephone: true,
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   },
   alternates: {
     canonical: '/',
@@ -61,7 +76,7 @@ export const metadata: Metadata = {
     siteName: 'Zenith Web Works',
     title: 'Zenith Web Works | Best Website & App Development Company | Call +91 7895094129',
     description:
-      'High-speed custom websites, Android applications, and software systems starting at ₹4,999. Fast 3-7 days delivery. Call +91 7895094129 for instant quotation.',
+      'High-speed custom websites, Android applications, and bespoke software systems. Fast 3-7 days delivery with 100% code ownership. Call +91 7895094129 for instant quotation.',
     images: [
       {
         url: '/icon.png',
@@ -75,7 +90,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Zenith Web Works | Best Website & App Development Company | Call +91 7895094129',
     description:
-      'High-speed websites & Android apps starting at ₹4,999. Fast 3-7 days delivery. Call +91 7895094129.',
+      'High-speed websites & Android apps delivered in 3-7 days with 100% code ownership. Call +91 7895094129.',
     images: ['/icon.png'],
   },
   robots: {
@@ -139,7 +154,9 @@ const jsonLdSchema = {
           availableLanguage: ['Hindi', 'English'],
         },
       ],
-      sameAs: [],
+      sameAs: [
+        'https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah',
+      ],
     },
     {
       '@type': 'ProfessionalService',
@@ -149,9 +166,13 @@ const jsonLdSchema = {
       logo: `${siteUrl}/icon.png`,
       image: `${siteUrl}/icon.png`,
       telephone: '+917895094129',
+      hasMap: 'https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah',
+      sameAs: [
+        'https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah',
+      ],
       description:
-        'Custom web development, mobile app development, CRM solutions, and digital marketing company starting from ₹4,999. Fast 3-7 day delivery with 100% source code ownership.',
-      priceRange: '₹4,999 - ₹49,999',
+        'Custom web development, mobile app development, CRM solutions, and digital marketing company with fast 3-7 day delivery and 100% source code ownership. Call +91 7895094129.',
+      priceRange: '₹₹',
       currenciesAccepted: 'INR, USD, EUR, GBP',
       paymentAccepted: 'UPI, Net Banking, Credit Card, Wire Transfer',
       address: {
@@ -202,7 +223,7 @@ const jsonLdSchema = {
               '@type': 'Service',
               name: 'Custom Website Development',
               description:
-                'High-converting, responsive business websites built with Next.js & React starting at ₹4,999.',
+                'High-converting, responsive business websites built with Next.js & React with fast delivery.',
             },
           },
           {

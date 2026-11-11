@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Phone, ArrowUp, ArrowDown, PhoneCall, X } from 'lucide-react';
+import { Phone, ArrowUp, ArrowDown, PhoneCall, X, MessageCircle } from 'lucide-react';
 
 const PHONE_1 = '+917895094129';
 const PHONE_1_DISPLAY = '+91 7895094129';
@@ -209,6 +209,27 @@ export default function FloatingActions() {
         </div>
       </div>
     </aside>
+      {/* 3. Desktop Floating Quick Contact Pill (Bottom Left) */}
+      <div className="hidden lg:flex fixed bottom-6 left-6 z-40 items-center gap-2 p-1.5 pr-3.5 rounded-full bg-slate-900/95 dark:bg-[#071126]/95 backdrop-blur-xl border border-slate-700/80 shadow-2xl text-white select-none">
+        <a
+          href={`tel:${PHONE_1}`}
+          aria-label="Call Dhani Ram"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition-all shadow-md active:scale-95"
+        >
+          <Phone className="w-3.5 h-3.5 animate-bounce" />
+          <span>Call: 7895094129</span>
+        </a>
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Us"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-xs font-bold transition-all shadow-md active:scale-95"
+        >
+          <MessageCircle className="w-3.5 h-3.5" />
+          <span>WhatsApp Chat</span>
+        </a>
+      </div>
     </>
   );
 }

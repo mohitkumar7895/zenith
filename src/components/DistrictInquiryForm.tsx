@@ -66,6 +66,22 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
 
     if (success) {
       setSubmitted(true);
+      // Direct WhatsApp alert to Founder Dhani Ram Singh (+91 7895094129)
+      const waText = encodeURIComponent(
+        `🚀 *New District Inquiry (${districtName}) - Zenith Web Works*\n\n` +
+        `👤 *Name:* ${formData.fullName}\n` +
+        `📧 *Email:* ${formData.email}\n` +
+        `📞 *Phone / WhatsApp:* ${formData.phoneNumber || 'Not provided'}\n` +
+        `📍 *Location:* ${districtName}\n` +
+        `💼 *Service:* ${formData.serviceRequired}\n` +
+        `💰 *Budget Range:* ${formData.budgetRange}\n` +
+        `📝 *Scope:* ${formData.projectDetails}\n\n` +
+        `Kripya mujhe direct quotation & consultation provide karein.`
+      );
+      const waUrl = `https://wa.me/917895094129?text=${waText}`;
+      try {
+        window.open(waUrl, '_blank');
+      } catch (_) {}
     } else {
       setErrorMessage('Failed to submit inquiry. Please call directly at +91 7895094129 / +91 9193648939.');
     }
@@ -78,18 +94,29 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-          Inquiry Received for {districtName}!
+          Inquiry Sent Directly to 7895094129!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-          Thank you, <strong className="text-emerald-500">{formData.fullName}</strong>. Our senior software architect will review your requirements for {districtName} and contact you within 2 hours.
+          Thank you, <strong className="text-emerald-500">{formData.fullName}</strong>. Your project details for {districtName} have been logged and sent directly to Founder Dhani Ram Singh at <strong>+91 7895094129</strong>.
         </p>
-        <div className="pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+          <a
+            href={`https://wa.me/917895094129?text=${encodeURIComponent(
+              `Namaste Dhani Ram ji,\nMaine ${districtName} page par inquiry submit ki hai:\nName: ${formData.fullName}\nPhone: ${formData.phoneNumber || 'N/A'}\nService: ${formData.serviceRequired}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold shadow-md shadow-emerald-500/20"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Chat on WhatsApp: 7895094129</span>
+          </a>
           <a
             href="tel:+917895094129"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold hover:bg-slate-800 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold hover:bg-slate-800 transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Need Immediate Assistance? Call +91 7895094129</span>
+            <span>Call Founder: +91 7895094129</span>
           </a>
         </div>
       </div>

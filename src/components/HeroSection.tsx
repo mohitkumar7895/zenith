@@ -38,10 +38,10 @@ export default function HeroSection() {
                 </div>
 
                 {/* Main Headline */}
-                <h1 className="text-[26px] xs:text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.15] sm:leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-                  We Build Ideas For A{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500">
-                    Better Web.
+                <h1 className="text-[26px] xs:text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] sm:leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+                  Top Website &amp; App Development Company{' '}
+                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500">
+                    We Build Ideas For A Better Web.
                   </span>
                 </h1>
 

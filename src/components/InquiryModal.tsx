@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { SERVICES_DATA } from '@/lib/data';
 import { Service } from '@/models/types';
-import { X, Send, Loader2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, Send, Loader2, Sparkles, CheckCircle2, Phone, MessageCircle } from 'lucide-react';
 
 export default function InquiryModal() {
   const { isModalOpen, selectedService, closeConsultationModal, submitContactForm, isSubmitting } = useApp();
@@ -64,6 +64,23 @@ export default function InquiryModal() {
 
     if (success) {
       setIsSubmittedSuccess(true);
+      // Direct WhatsApp alert to Founder Dhani Ram Singh (+91 7895094129)
+      const waText = encodeURIComponent(
+        `🚀 *New Consultation Request - Zenith Web Works*\n\n` +
+        `👤 *Name:* ${fullName}\n` +
+        `📧 *Email:* ${email}\n` +
+        `📞 *Phone / WhatsApp:* ${phoneNumber || 'Not provided'}\n` +
+        `🏢 *Company:* ${companyName || 'Individual'}\n` +
+        `💼 *Service:* ${serviceRequired}\n` +
+        `💰 *Budget Range:* ${budgetRange}\n` +
+        `📝 *Scope:* ${projectDetails || 'Needs consultation'}\n\n` +
+        `Kripya mujhe direct quote & call karein.`
+      );
+      const waUrl = `https://wa.me/917895094129?text=${waText}`;
+      try {
+        window.open(waUrl, '_blank');
+      } catch (_) {}
+
       setTimeout(() => {
         setIsSubmittedSuccess(false);
         setFullName('');
@@ -72,7 +89,7 @@ export default function InquiryModal() {
         setPhoneNumber('');
         setProjectDetails('');
         closeConsultationModal();
-      }, 2500);
+      }, 4500);
     }
   };
 
@@ -101,16 +118,34 @@ export default function InquiryModal() {
         </div>
 
         {isSubmittedSuccess ? (
-          <div className="py-12 text-center space-y-3">
+          <div className="py-10 text-center space-y-4">
             <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 mx-auto flex items-center justify-center text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-              Inquiry Sent Successfully!
+              Details Sent Directly to 7895094129!
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Our engineering team is reviewing your project requirements and will connect with you shortly.
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
+              Your requirements have been dispatched directly to Founder Dhani Ram Singh at <strong>+91 7895094129</strong>.
             </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-2">
+              <a
+                href="https://wa.me/917895094129?text=Namaste%20Dhani%20Ram%20ji,%20maine%20website%20par%20consultation%20form%20submit%20kiya%20hai."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold shadow-md shadow-emerald-500/20"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
+              <a
+                href="tel:+917895094129"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold shadow-md shadow-orange-500/20"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Call: 7895094129</span>
+              </a>
+            </div>
           </div>
         ) : (
           /* Form (100% theme reactive) */

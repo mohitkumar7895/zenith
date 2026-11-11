@@ -52,7 +52,7 @@ export async function generateMetadata({
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
   const imageUrl = SERVICE_IMAGES[slug] || '/icon.png';
   const pageTitle = `${service.title} Services | Call +91 7895094129 | Zenith Web Works`;
-  const pageDesc = `${service.shortDescription} Starting from ₹4,999. Fast 3-7 days delivery & 100% code ownership. Call or WhatsApp +91 7895094129 / +91 9193648939 for instant free quote!`;
+  const pageDesc = `${service.shortDescription} Fast 3-7 days delivery & 100% code ownership. Call or WhatsApp +91 7895094129 / +91 9193648939 for instant free quote!`;
 
   return {
     title: pageTitle,
