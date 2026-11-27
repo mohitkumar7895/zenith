@@ -208,7 +208,7 @@ export default async function DistrictLandingPage({ params }: PageProps) {
   const districtFaqs = [
     {
       q: `What is the cost of website development in ${district.name}, ${district.state}?`,
-      a: `Website development costs in ${district.name} start from just ₹4,999 to ₹8,999 for small business and shop websites, and ₹14,999 to ₹35,000+ for custom dynamic portals, hospital booking systems, and e-commerce stores. Every website includes 1-year free domain/hosting, SSL security, WhatsApp chat button, and 100% source code ownership. Call +91 7895094129 for an instant quote.`,
+      a: `Website development costs in ${district.name} are tailored to your exact business needs with flexible, milestone-based packages. Every website includes 1-year free domain/hosting, SSL security, WhatsApp chat button, and 100% source code ownership. Call +91 7895094129 for an instant quote.`,
     },
     {
       q: `Can I discuss my project on phone or WhatsApp before making any payment?`,

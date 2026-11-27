@@ -1,25 +1,28 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Tech & Web Engineering Blog | Call +91 7895094129 | Zenith Web Works',
+  title: 'Website & App Development Guides | Website Banwane Ka Kharcha | Zenith Web Works',
   description:
-    'Read actionable guides on modern web architecture, Android app engineering, Local SEO tactics, and Google ranking from Zenith Web Works. Direct helpline: +91 7895094129.',
+    'Read actionable guides on website development cost in India, school & coaching management apps, online store setup, and local SEO ranking. Call Founder Dhani Ram Singh at +91 7895094129.',
   keywords: [
-    'Tech Blog India',
-    'Next.js Tutorials',
-    'Software Architecture Insights',
-    'Mobile App Guides',
-    'Local SEO Strategies',
+    'Website Banwane Ka Kharcha',
+    'Website Kaise Banwaye',
+    'School Coaching Website Developer',
+    'Online Dukan Store Setup',
+    'Doctor Clinic Appointment Website',
+    'Website Banane Wale Ka Number',
     'Call 7895094129',
+    'Call 9193648939',
+    'Best Web Developers UP Bihar Delhi',
     'Zenith Web Works Blog',
   ],
   alternates: {
     canonical: '/blogs',
   },
   openGraph: {
-    title: 'Tech & Engineering Blog | Zenith Web Works',
+    title: 'Website & App Development Guides | Call +91 7895094129 | Zenith Web Works',
     description:
-      'Actionable guides, web engineering insights, and tech trends from our engineering team.',
+      'Commercial guides on website pricing, school & coaching apps, online store creation, and Google ranking strategies.',
     url: '/blogs',
   },
 };

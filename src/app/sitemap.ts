@@ -3,6 +3,7 @@ import { SERVICES_DATA } from '@/lib/data';
 import { UP_DISTRICTS } from '@/lib/upDistricts';
 import { BIHAR_DISTRICTS } from '@/lib/biharDistricts';
 import { INDIA_DISTRICTS } from '@/lib/indiaDistricts';
+import { BLOG_ARTICLES } from '@/lib/blogArticles';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
@@ -128,12 +129,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  // Dynamic High-Intent Commercial Blog Guides (Cost, Features, Tech)
+  const blogPages: MetadataRoute.Sitemap = BLOG_ARTICLES.map((article) => ({
+    url: `${baseUrl}/blogs/${article.slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   return [
     ...staticPages,
     ...servicePages,
     ...upDistrictPages,
     ...biharDistrictPages,
     ...indiaDistrictPages,
+    ...blogPages,
   ];
 }
 

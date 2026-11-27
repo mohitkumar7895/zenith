@@ -6,6 +6,7 @@ import { SERVICES_DATA } from '@/lib/data';
 import { UP_DISTRICTS, SERVICE_KEYWORDS } from '@/lib/upDistricts';
 import { BIHAR_DISTRICTS } from '@/lib/biharDistricts';
 import { INDIA_DISTRICTS } from '@/lib/indiaDistricts';
+import { BLOG_ARTICLES } from '@/lib/blogArticles';
 import {
   FileText,
   Compass,
@@ -714,6 +715,49 @@ export default function SitemapPage() {
                 <div className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-amber-500">
                   <span>{page.href}</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION: High-Intent Client Guides & Pricing Articles */}
+        <section className="space-y-5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Client Guides &amp; Pricing Breakdowns
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Actionable guides on website costs, school admission apps, e-commerce store setup, and local SEO ranking.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {BLOG_ARTICLES.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/blogs/${article.slug}`}
+                className="group p-4 rounded-2xl bg-white dark:bg-[#0b152d] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 shadow-sm transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[10px] font-bold text-amber-500 uppercase tracking-wider block mb-1">
+                    {article.category}
+                  </span>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors line-clamp-2">
+                    {article.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                    {article.summary}
+                  </p>
+                </div>
+                <div className="mt-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-semibold text-amber-500">
+                  <span>Read Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
             ))}
