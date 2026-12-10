@@ -24,12 +24,12 @@ const SERVICE_IMAGES: Record<string, string> = {
   'custom-website-development': '/services/web-dev.jpg',
   'android-app-development': '/services/android-app.jpg',
   'graphic-designing': '/services/graphic-design.jpg',
-  'logo-banner-designing': '/services/logo-banner.jpg',
+  'logo-banner-designing': '/services/logo-design.jpg',
   'paid-ads-google-meta': '/services/paid-ads.jpg',
   'hosting-cloudflare-setup': '/services/hosting.jpg',
   'seo-performance-optimization': '/services/seo.jpg',
-  'web-app-crm-development': '/services/web-dev.jpg',
-  'website-maintenance-support': '/services/hosting.jpg',
+  'web-app-crm-development': '/services/crm.jpg',
+  'website-maintenance-support': '/services/maintenance.jpg',
 };
 
 const SERVICE_ICONS: Record<string, React.ElementType> = {

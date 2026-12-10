@@ -74,7 +74,7 @@ export async function GET() {
     const db = getDbPool();
 
     const [rows] = await db.query<RowDataPacket[]>(
-      'SELECT id, slug, title, category, author, date, readTime, image, summary, content, tags, createdAt FROM blogs ORDER BY id DESC'
+      'SELECT id, slug, title, category, author, date, readTime, image, videoUrl, summary, content, tags, createdAt FROM blogs ORDER BY id DESC'
     );
 
     if (!Array.isArray(rows) || rows.length === 0) {
@@ -125,6 +125,7 @@ export async function POST(request: NextRequest) {
       author = 'Zenith Engineering Team',
       readTime = '5 min read',
       image = '/services/web-dev.jpg',
+      videoUrl = null,
       summary,
       content,
       tags = [],
@@ -152,7 +153,7 @@ export async function POST(request: NextRequest) {
 
     const db = getDbPool();
     const [result] = await db.execute<ResultSetHeader>(
-      'INSERT INTO blogs (slug, title, category, author, date, readTime, image, summary, content, tags) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO blogs (slug, title, category, author, date, readTime, image, videoUrl, summary, content, tags) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [
         slug,
         title.trim(),
@@ -161,6 +162,7 @@ export async function POST(request: NextRequest) {
         dateStr,
         readTime.trim(),
         image.trim(),
+        videoUrl ? String(videoUrl).trim() : null,
         summary.trim(),
         (content || summary).trim(),
         tagsJson,
@@ -223,6 +225,7 @@ export async function PUT(request: NextRequest) {
       author = 'Zenith Engineering Team',
       readTime = '5 min read',
       image = '/services/web-dev.jpg',
+      videoUrl = null,
       summary,
       content,
       tags = [],
@@ -245,13 +248,14 @@ export async function PUT(request: NextRequest) {
 
     const db = getDbPool();
     await db.execute<ResultSetHeader>(
-      'UPDATE blogs SET title = ?, category = ?, author = ?, readTime = ?, image = ?, summary = ?, content = ?, tags = ? WHERE id = ?',
+      'UPDATE blogs SET title = ?, category = ?, author = ?, readTime = ?, image = ?, videoUrl = ?, summary = ?, content = ?, tags = ? WHERE id = ?',
       [
         title.trim(),
         category.trim(),
         author.trim(),
         readTime.trim(),
         image.trim(),
+        videoUrl ? String(videoUrl).trim() : null,
         summary.trim(),
         (content || summary).trim(),
         tagsJson,

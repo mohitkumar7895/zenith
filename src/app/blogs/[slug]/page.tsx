@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
       },
     },
     datePublished: '2026-11-01T00:00:00.000Z',
-    dateModified: new Date().toISOString(),
+    dateModified: '2026-12-09T00:00:00.000Z',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${siteUrl}/blogs/${article.slug}`,

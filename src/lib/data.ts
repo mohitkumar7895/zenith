@@ -273,21 +273,43 @@ export const TECH_STACK = [
 
 export const TESTIMONIALS = [
   {
-    quote: 'Zenith Web Works built our company web portal and database architecture with unbelievable polish. Page load speed dropped from 4 seconds to under 800ms!',
-    author: 'Arjun Mehta',
-    role: 'Founder & CEO',
-    company: 'VenturePulse Media',
+    id: 1,
+    quote:
+      'Zenith Web Works built our coaching institute website and student admission portal in just 5 days. We now receive consistent student inquiries and direct phone calls from Google every day.',
+    author: 'Rajesh Verma',
+    role: 'Director',
+    company: 'Verma Coaching Classes',
+    city: 'Etawah, Uttar Pradesh',
+    rating: 5,
   },
   {
-    quote: 'Working with Zenith on our enterprise platform was a breath of fresh air. They understand database optimization, security, and slick modern UI inside and out.',
-    author: 'Sarah Jenkins',
-    role: 'Head of Digital Products',
-    company: 'Aura Health International',
+    id: 2,
+    quote:
+      'Our clinic website and online appointment booking system are ultra-fast and easy for patients to use. Patients find us directly on Google Maps and book visits via call and WhatsApp.',
+    author: 'Dr. Priya Mishra',
+    role: 'Founder & Chief Physician',
+    company: 'Arogya Health Clinic',
+    city: 'Kanpur, Uttar Pradesh',
+    rating: 5,
   },
   {
-    quote: 'Their MySQL schema optimization and Next.js frontend migration allowed us to scale seamlessly during our highest traffic product launch without a single hiccup.',
-    author: 'Rahul Sharma',
-    role: 'Director of Engineering',
-    company: 'PaySphere Technologies',
+    id: 3,
+    quote:
+      'After launching our custom e-commerce store with seamless UPI and Razorpay checkout, our online orders doubled within months. Mohit and Dhani Ram provided exceptional technical support.',
+    author: 'Vikas Gupta',
+    role: 'Founder',
+    company: 'Gupta Fashion & Saree Emporium',
+    city: 'Lucknow, Uttar Pradesh',
+    rating: 5,
+  },
+  {
+    id: 4,
+    quote:
+      'Their custom CRM and billing portal eliminated all manual spreadsheet work. We track leads, generate GST invoices, and manage our sales pipeline straight from our mobile phones.',
+    author: 'Amit Yadav',
+    role: 'Managing Director',
+    company: 'Yadav Builders & Developers',
+    city: 'Agra, Uttar Pradesh',
+    rating: 5,
   },
 ];

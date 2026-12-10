@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Sparkles } from 'lucide-react';
+import { ExternalLink, Sparkles, PlayCircle } from 'lucide-react';
+import VideoPlayerModal from '@/components/VideoPlayerModal';
 
 interface BrandItem {
   id: number;
@@ -10,6 +11,7 @@ interface BrandItem {
   description?: string;
   logoUrl?: string;
   websiteUrl?: string;
+  videoUrl?: string;
   category?: string;
 }
 
@@ -55,48 +57,14 @@ export default function BrandsSection() {
     }
     return FALLBACK_BRANDS;
   });
-  const [typedTitle, setTypedTitle] = useState('');
-  const [hasScrolledIntoView, setHasScrolledIntoView] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    title: string;
+    subtitle?: string;
+    videoUrl: string;
+    liveUrl?: string;
+  } | null>(null);
 
   const fullTitle = 'Our Brands';
-
-  // Intersection Observer for scroll-triggered walking title animation
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !hasScrolledIntoView) {
-          setHasScrolledIntoView(true);
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasScrolledIntoView]);
-
-  // Typewriter animation
-  useEffect(() => {
-    if (!hasScrolledIntoView) return;
-
-    let currentIndex = 0;
-    setTypedTitle('');
-
-    const typingInterval = setInterval(() => {
-      if (currentIndex <= fullTitle.length) {
-        setTypedTitle(fullTitle.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(typingInterval);
-      }
-    }, 45);
-
-    return () => clearInterval(typingInterval);
-  }, [hasScrolledIntoView]);
 
   // Fetch fresh brands from MySQL API without stale cache
   useEffect(() => {
@@ -243,15 +211,13 @@ export default function BrandsSection() {
 
   return (
     <section
-      ref={sectionRef}
-      className="py-8 sm:py-10 bg-white dark:bg-[#060d1f] relative overflow-hidden transition-colors duration-300"
+      className="py-10 sm:py-14 bg-white dark:bg-[#060d1f] relative overflow-hidden transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header exactly as requested */}
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-          <h2 className="text-2xl xs:text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight flex items-center justify-center min-h-[44px] sm:min-h-[60px]">
-            <span>{typedTitle || (hasScrolledIntoView ? '' : fullTitle)}</span>
-            <span className="inline-block w-1 h-6 sm:h-11 bg-orange-500 ml-1.5 animate-pulse" />
+          <h2 className="text-2xl xs:text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+            {fullTitle}
           </h2>
 
           <p className="mt-3 text-slate-600 dark:text-slate-400 text-xs sm:text-base leading-relaxed font-medium max-w-2xl mx-auto">
@@ -305,23 +271,52 @@ export default function BrandsSection() {
                   </p>
                 </div>
 
-                {/* Visit Website Outline Button */}
-                <div className="mt-6 w-full flex justify-center">
+                {/* Visit Website & Video Buttons */}
+                <div className="mt-6 w-full flex flex-wrap items-center justify-center gap-2.5">
                   <a
                     href={brand.websiteUrl || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-7 py-2.5 rounded-full border border-blue-500/80 dark:border-blue-400/80 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-2xs hover:shadow-md cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full border border-blue-500/80 dark:border-blue-400/80 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-2xs hover:shadow-md cursor-pointer"
                   >
                     <span>Visit Website</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                   </a>
+
+                  {brand.videoUrl && brand.videoUrl.trim() !== '' && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveVideo({
+                          title: `${brand.name} — Brand Showcase Video`,
+                          subtitle: brand.category,
+                          videoUrl: brand.videoUrl!,
+                          liveUrl: brand.websiteUrl,
+                        })
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer"
+                    >
+                      <PlayCircle className="w-4 h-4" />
+                      <span>Watch Video</span>
+                    </button>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
       </div>
+
+      {activeVideo && (
+        <VideoPlayerModal
+          isOpen={!!activeVideo}
+          onClose={() => setActiveVideo(null)}
+          title={activeVideo.title}
+          subtitle={activeVideo.subtitle}
+          videoUrl={activeVideo.videoUrl}
+          liveUrl={activeVideo.liveUrl}
+        />
+      )}
     </section>
   );
 }

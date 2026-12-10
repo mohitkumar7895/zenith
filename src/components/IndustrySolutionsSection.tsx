@@ -79,7 +79,7 @@ export default function IndustrySolutionsSection() {
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Har business model ki requirement alag hoti hai. Hum aapke field ke hisaab se ready-to-convert websites aur mobile apps banate hain.
+            Every industry has unique workflows. We build conversion-focused websites and mobile apps tailored specifically to your business model.
           </p>
         </div>
 
@@ -144,10 +144,10 @@ export default function IndustrySolutionsSection() {
         <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">
             <h4 className="text-xl sm:text-2xl font-black">
-              Aapka Business Kisi Aur Category Me Hai?
+              Need a Custom Solution for Your Industry?
             </h4>
             <p className="text-xs sm:text-sm text-emerald-100">
-              Hum har tarah ke custom business requirements ke liye customized digital software aur websites banate hain. Call karke direct baat karein.
+              We engineer bespoke web applications, portals, and mobile software for every business category. Call our team directly for a free technical roadmap.
             </p>
           </div>
 

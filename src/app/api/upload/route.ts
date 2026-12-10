@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate image format - accept modern image mime types or image extensions
+    // Validate image or video format
     const validMimes = [
       'image/jpeg',
       'image/png',
@@ -28,6 +28,10 @@ export async function POST(request: NextRequest) {
       'image/jfif',
       'image/tiff',
       'image/apng',
+      'video/mp4',
+      'video/webm',
+      'video/quicktime',
+      'video/ogg',
     ];
     const ext = (path.extname(file.name) || '').toLowerCase();
     const validExtensions = [
@@ -43,10 +47,18 @@ export async function POST(request: NextRequest) {
       '.jfif',
       '.tif',
       '.tiff',
+      '.mp4',
+      '.webm',
+      '.mov',
+      '.ogg',
     ];
 
     const isMimeValid =
-      file.type ? validMimes.includes(file.type.toLowerCase()) || file.type.startsWith('image/') : false;
+      file.type
+        ? validMimes.includes(file.type.toLowerCase()) ||
+          file.type.startsWith('image/') ||
+          file.type.startsWith('video/')
+        : false;
     const isExtValid = validExtensions.includes(ext);
 
     if (!isMimeValid && !isExtValid) {
@@ -54,7 +66,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message:
-            'Invalid image format. Supported formats: JPG, PNG, WEBP, AVIF, SVG, GIF, ICO, BMP.',
+            'Invalid file format. Supported: JPG, PNG, WEBP, AVIF, SVG, GIF, ICO, MP4, WEBM.',
         },
         { status: 400 }
       );

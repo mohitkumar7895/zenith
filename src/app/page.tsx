@@ -1,6 +1,7 @@
 import HeroSection from '@/components/HeroSection';
 import HomeLeadCapture from '@/components/HomeLeadCapture';
 import ServicesSection from '@/components/ServicesSection';
+import ProjectsSection from '@/components/ProjectsSection';
 import IndustrySolutionsSection from '@/components/IndustrySolutionsSection';
 import TechStackSection from '@/components/TechStackSection';
 import ProcessSection from '@/components/ProcessSection';
@@ -14,6 +15,7 @@ export default function Home() {
       <HeroSection />
       <HomeLeadCapture />
       <ServicesSection />
+      <ProjectsSection />
       <IndustrySolutionsSection />
       <TechStackSection />
       <ProcessSection />

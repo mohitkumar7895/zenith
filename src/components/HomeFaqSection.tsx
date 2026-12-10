@@ -5,20 +5,20 @@ import { ChevronDown, HelpCircle, Phone, MessageCircle } from 'lucide-react';
 
 export const HOME_FAQS = [
   {
-    q: 'Website banwane ka kya process aur charge hota hai (How are project estimates decided)?',
-    a: 'Zenith Web Works me har project business requirements ke according custom design hota hai — chahe standard business website ho, e-commerce store ho ya custom CRM software. Hum transparent milestones, free technical scoping aur 100% code ownership provide karte hain. Direct customized estimate ke liye call ya WhatsApp karein: +91 7895094129.',
+    q: 'How is project pricing and timeline decided for a custom website or app?',
+    a: 'Every project at Zenith Web Works is tailored to your exact business goals—whether you need a responsive business website, a high-converting e-commerce store, or a custom CRM platform. We provide transparent milestone quotes, free technical consultation, and 100% source code ownership. Call or WhatsApp +91 7895094129 for an instant custom estimate.',
   },
   {
-    q: 'Website kitne din me bankar live ho jati hai (How fast is delivery)?',
-    a: 'Normal business websites 3 se 5 working days ke andar ready aur Google par live ho jati hain. E-commerce portals 5 se 7 days me aur custom Android apps 10 se 20 days me complete hote hain. Har stage par client ko live preview link share kiya jata hai.',
+    q: 'How fast can my business website or mobile app go live?',
+    a: 'Standard business websites launch live on Google within 3 to 5 working days. Dynamic e-commerce stores take 5 to 7 days, and custom Android applications or CRM portals are delivered in 10 to 20 days with live staging previews at every stage.',
   },
   {
-    q: 'Kya website banne ke baad Google Search par dikhegi (Local SEO)?',
-    a: 'Haan, bilkul! Hum har website me technical On-Page SEO, Google Search Console indexing, sitemap submission, Google Business Profile (Map) integration aur schema structured markup add karte hain taaki aapke shahar aur all-India ke customers aapko Google par search karke direct call karein.',
+    q: 'Will my website rank on Google Search and Google Maps (Local SEO)?',
+    a: 'Yes! Every website includes technical On-Page SEO, Google Search Console indexing, XML sitemap submission, JSON-LD structured schema markup, and Google Business Profile optimization so local and pan-India customers find your business and call directly.',
   },
   {
-    q: 'Kya hum directly phone par baat karke project discuss kar sakte hain?',
-    a: 'Haan, aap hamare co-founders Dhani Ram Singh (+91 7895094129) aur Mohit Kumar (+91 9193648939) ko directly call ya WhatsApp kar sakte hain. Hum aapke business model ke anusaar free technical guidance aur best price roadmap provide karte hain.',
+    q: 'Can I speak directly with the founders before starting my project?',
+    a: 'Absolutely. You can call or WhatsApp our co-founders Dhani Ram Singh (+91 7895094129) or Mohit Kumar (+91 9193648939) directly—zero middlemen. We provide a free 15-minute architecture review and roadmap tailored to your business.',
   },
 ];
 
@@ -58,7 +58,7 @@ export default function HomeFaqSection() {
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Aapke sabhi sawalon ke spasht jawab. Direct founder support ke liye hume kabhi bhi call karein.
+            Clear answers to your most common questions. Reach out anytime for direct technical guidance.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ export default function HomeFaqSection() {
         {/* Quick Helpline Strip */}
         <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-blue-500/10 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">Koi aur sawal hai? Direct baat karein:</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-white">Still have questions? Speak directly with our team:</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">Available Monday to Sunday, 8:00 AM – 10:00 PM</p>
           </div>
           <div className="flex items-center gap-3 shrink-0">

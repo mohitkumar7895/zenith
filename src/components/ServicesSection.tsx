@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
 import { Service } from '@/models/types';
 import { SERVICES_DATA } from '@/lib/data';
@@ -61,46 +62,8 @@ export default function ServicesSection() {
   const { openConsultationModal } = useApp();
   const [services, setServices] = useState<Service[]>(SERVICES_DATA);
   const [showAll, setShowAll] = useState(false);
-  const [typedTitle, setTypedTitle] = useState('');
-  const [hasScrolledIntoView, setHasScrolledIntoView] = useState(false);
-  const sectionRef = React.useRef<HTMLElement>(null);
 
   const fullTitle = 'Our Services: Code, Design, Growth';
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !hasScrolledIntoView) {
-          setHasScrolledIntoView(true);
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasScrolledIntoView]);
-
-  useEffect(() => {
-    if (!hasScrolledIntoView) return;
-
-    let currentIndex = 0;
-    setTypedTitle('');
-
-    const typingInterval = setInterval(() => {
-      if (currentIndex <= fullTitle.length) {
-        setTypedTitle(fullTitle.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(typingInterval);
-      }
-    }, 35);
-
-    return () => clearInterval(typingInterval);
-  }, [hasScrolledIntoView]);
 
   useEffect(() => {
     fetch('/api/services')
@@ -117,7 +80,7 @@ export default function ServicesSection() {
   const displayedServices = showAll ? services : services.slice(0, 6);
 
   return (
-    <section ref={sectionRef} id="services" className="py-8 sm:py-10 bg-slate-50 dark:bg-[#050b1a] relative transition-colors duration-300">
+    <section id="services" className="py-10 sm:py-14 bg-slate-50 dark:bg-[#050b1a] relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -126,9 +89,8 @@ export default function ServicesSection() {
             <span>Complete Digital Solutions</span>
           </div>
 
-          <h2 className="text-2xl xs:text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight flex items-center justify-center min-h-[44px] sm:min-h-[60px]">
-            <span>{typedTitle || (hasScrolledIntoView ? '' : fullTitle)}</span>
-            <span className="inline-block w-1 h-6 sm:h-10 bg-orange-500 ml-1.5 animate-pulse" />
+          <h2 className="text-2xl xs:text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+            {fullTitle}
           </h2>
 
           <p className="mt-3 text-slate-600 dark:text-slate-400 text-xs sm:text-base max-w-2xl mx-auto font-medium">
@@ -170,12 +132,14 @@ export default function ServicesSection() {
                       <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 flex items-center justify-center shrink-0">
                         {getServiceIcon(service.id)}
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors leading-snug">
-                        {service.title}
-                      </h3>
+                      <Link href={`/services/${service.slug}`}>
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors leading-snug">
+                          {service.title}
+                        </h3>
+                      </Link>
                     </div>
 
-                    {/* Short concise description (km se km text) */}
+                    {/* Short concise description */}
                     <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
                       {service.shortDescription}
                     </p>
@@ -194,15 +158,21 @@ export default function ServicesSection() {
                   </div>
                 </div>
 
-                {/* Bottom Action Button */}
-                <div className="p-4 xs:p-6 pt-0">
+                {/* Bottom Action Buttons (SEO Internal Link + Direct Quote) */}
+                <div className="p-4 xs:p-6 pt-0 flex items-center gap-2">
                   <button
                     onClick={() => openConsultationModal(service.title)}
-                    className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 group-hover:text-white bg-slate-100 dark:bg-slate-900 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-orange-500 border border-slate-200 dark:border-slate-800 group-hover:border-transparent transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm group-hover:shadow-md group-hover:shadow-orange-500/20"
+                    className="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white theme-gradient-bg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <span>Inquire Now</span>
-                    <ArrowRight className="w-4 h-4 text-amber-500 group-hover:text-white group-hover:translate-x-1 transition-transform" />
+                    <span>Get Quote</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-all"
+                  >
+                    Details
+                  </Link>
                 </div>
               </div>
             );
@@ -213,7 +183,7 @@ export default function ServicesSection() {
         <div className="mt-8 text-center">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-sm font-bold text-white theme-gradient-bg active:scale-95 transition-all cursor-pointer"
           >
             <span>{showAll ? 'Show Less (6 Services)' : 'View All Services (9)'}</span>
             {showAll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 animate-bounce" />}

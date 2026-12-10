@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
-import { ProjectCaseStudy, ContactLead } from '@/models/types';
+import { ProjectCaseStudy, ContactLead, TestimonialItem } from '@/models/types';
 import {
   LayoutDashboard,
   FolderKanban,
@@ -39,6 +39,10 @@ import {
   ShieldCheck,
   KeyRound,
   Pencil,
+  Video,
+  Star,
+  MessageSquareQuote,
+  Globe,
 } from 'lucide-react';
 
 interface BrandItem {
@@ -47,6 +51,7 @@ interface BrandItem {
   description?: string;
   logoUrl?: string;
   websiteUrl?: string;
+  videoUrl?: string;
   category?: string;
   createdAt?: string;
 }
@@ -71,6 +76,7 @@ interface BlogItem {
   date?: string;
   readTime?: string;
   image?: string;
+  videoUrl?: string;
   summary: string;
   content?: string;
   tags: string[];
@@ -106,9 +112,9 @@ export default function AdminPage() {
   const [authSuccess, setAuthSuccess] = useState<string | null>(null);
 
   // Active Sidebar Navigation Tab with persistent tab memory
-  const [activeTab, _setActiveTab] = useState<'overview' | 'projects' | 'brands' | 'careers' | 'blogs' | 'leads' | 'security'>('overview');
+  const [activeTab, _setActiveTab] = useState<'overview' | 'projects' | 'reviews' | 'brands' | 'careers' | 'blogs' | 'leads' | 'security'>('overview');
 
-  const setActiveTab = (tab: 'overview' | 'projects' | 'brands' | 'careers' | 'blogs' | 'leads' | 'security') => {
+  const setActiveTab = (tab: 'overview' | 'projects' | 'reviews' | 'brands' | 'careers' | 'blogs' | 'leads' | 'security') => {
     _setActiveTab(tab);
     try {
       localStorage.setItem('zenith_admin_tab', tab);
@@ -117,6 +123,7 @@ export default function AdminPage() {
 
   // Data states
   const [projects, setProjects] = useState<ProjectCaseStudy[]>([]);
+  const [reviews, setReviews] = useState<TestimonialItem[]>([]);
   const [brands, setBrands] = useState<BrandItem[]>([]);
   const [careers, setCareers] = useState<CareerItem[]>([]);
   const [blogs, setBlogs] = useState<BlogItem[]>([]);
@@ -129,10 +136,28 @@ export default function AdminPage() {
   const [projTitle, setProjTitle] = useState('');
   const [projIndustry, setProjIndustry] = useState('');
   const [projCategory, setProjCategory] = useState('Web Platforms');
+  const [projClientName, setProjClientName] = useState('');
   const [projSummary, setProjSummary] = useState('');
   const [projImage, setProjImage] = useState('/services/web-dev.jpg');
+  const [projVideoUrl, setProjVideoUrl] = useState('');
+  const [projLiveUrl, setProjLiveUrl] = useState('');
+  const [projMetrics, setProjMetrics] = useState('Speed: 0.8s, Delivery: 5 Days, Score: 99/100');
   const [projTags, setProjTags] = useState('Next.js 16, MySQL, Cloud, Tailwind CSS');
   const [savingProject, setSavingProject] = useState(false);
+
+  // Review Form & Edit State
+  const [editingReviewId, setEditingReviewId] = useState<number | null>(null);
+  const [revAuthor, setRevAuthor] = useState('');
+  const [revRole, setRevRole] = useState('Owner / Director');
+  const [revCompany, setRevCompany] = useState('');
+  const [revCity, setRevCity] = useState('');
+  const [revRating, setRevRating] = useState(5);
+  const [revQuote, setRevQuote] = useState('');
+  const [revVideoUrl, setRevVideoUrl] = useState('');
+  const [revAvatarUrl, setRevAvatarUrl] = useState('');
+  const [revProjectUrl, setRevProjectUrl] = useState('');
+  const [savingReview, setSavingReview] = useState(false);
+  const [uploadingReviewAvatar, setUploadingReviewAvatar] = useState(false);
 
   // Brand Form & Edit State
   const [editingBrandId, setEditingBrandId] = useState<number | null>(null);
@@ -141,6 +166,7 @@ export default function AdminPage() {
   const [brandLogoUrl, setBrandLogoUrl] = useState('');
   const [brandCategory, setBrandCategory] = useState('Technology');
   const [brandWebsite, setBrandWebsite] = useState('https://');
+  const [brandVideoUrl, setBrandVideoUrl] = useState('');
   const [savingBrand, setSavingBrand] = useState(false);
   const [uploadingBrandLogo, setUploadingBrandLogo] = useState(false);
   const [uploadingProjImage, setUploadingProjImage] = useState(false);
@@ -162,6 +188,7 @@ export default function AdminPage() {
   const [blogAuthor, setBlogAuthor] = useState('Zenith Tech Team');
   const [blogReadTime, setBlogReadTime] = useState('5 min read');
   const [blogImage, setBlogImage] = useState('/services/web-dev.jpg');
+  const [blogVideoUrl, setBlogVideoUrl] = useState('');
   const [blogSummary, setBlogSummary] = useState('');
   const [blogContent, setBlogContent] = useState('');
   const [blogTags, setBlogTags] = useState('Next.js 16, Web Architecture, MySQL');
@@ -248,6 +275,13 @@ export default function AdminPage() {
       if (adData.success && Array.isArray(adData.admins)) {
         setAllAdmins(adData.admins);
       }
+
+      // 7. Testimonials / Reviews
+      const rvRes = await fetch('/api/testimonials', fetchOptions);
+      const rvData = await rvRes.json();
+      if (rvData.success && Array.isArray(rvData.testimonials)) {
+        setReviews(rvData.testimonials);
+      }
     } catch (err) {
       console.error('Failed to load admin data:', err);
     } finally {
@@ -300,10 +334,10 @@ export default function AdminPage() {
     localStorage.removeItem('zenith_admin_tab');
   };
 
-  // Direct image file uploader for Project Showcase, Brand Logos, and Blogs
+  // Direct image/video file uploader for Project Showcase, Brand Logos, Blogs & Client Reviews
   const handleImageUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    target: 'brand' | 'project' | 'blog'
+    target: 'brand' | 'project' | 'blog' | 'review'
   ) => {
     const file = e.target.files?.[0];
     const inputTarget = e.target;
@@ -311,6 +345,7 @@ export default function AdminPage() {
 
     if (target === 'brand') setUploadingBrandLogo(true);
     else if (target === 'project') setUploadingProjImage(true);
+    else if (target === 'review') setUploadingReviewAvatar(true);
     else setUploadingBlogImage(true);
 
     try {
@@ -327,28 +362,31 @@ export default function AdminPage() {
           setBrandLogoUrl(data.url);
         } else if (target === 'project') {
           setProjImage(data.url);
+        } else if (target === 'review') {
+          setRevAvatarUrl(data.url);
         } else {
           setBlogImage(data.url);
         }
         setNotifyMsg({
           type: 'success',
-          text: `Image "${file.name}" uploaded successfully!`,
+          text: `File "${file.name}" uploaded successfully!`,
         });
       } else {
         setNotifyMsg({
           type: 'error',
-          text: data.message || 'Image upload failed.',
+          text: data.message || 'Upload failed.',
         });
       }
     } catch {
       setNotifyMsg({
         type: 'error',
-        text: 'Network error uploading image file.',
+        text: 'Network error uploading file.',
       });
     } finally {
       if (inputTarget) inputTarget.value = '';
       if (target === 'brand') setUploadingBrandLogo(false);
       else if (target === 'project') setUploadingProjImage(false);
+      else if (target === 'review') setUploadingReviewAvatar(false);
       else setUploadingBlogImage(false);
     }
   };
@@ -360,7 +398,16 @@ export default function AdminPage() {
     setNotifyMsg(null);
 
     const isEditing = editingProjectId !== null;
-    const impactMetrics: { label: string; value: string }[] = [];
+    const impactMetrics: { label: string; value: string }[] = projMetrics
+      .split(',')
+      .map((pair) => {
+        const parts = pair.split(':');
+        if (parts.length >= 2) {
+          return { label: parts[0].trim(), value: parts.slice(1).join(':').trim() };
+        }
+        return null;
+      })
+      .filter((x): x is { label: string; value: string } => x !== null && Boolean(x.label && x.value));
     const tagsArray = projTags.split(',').map((t) => t.trim()).filter(Boolean);
 
     try {
@@ -372,8 +419,11 @@ export default function AdminPage() {
           title: projTitle,
           clientIndustry: projIndustry,
           category: projCategory,
+          clientName: projClientName,
           summary: projSummary,
           imageUrl: projImage,
+          videoUrl: projVideoUrl,
+          liveUrl: projLiveUrl,
           impactMetrics,
           tags: tagsArray,
         }),
@@ -390,8 +440,12 @@ export default function AdminPage() {
         setEditingProjectId(null);
         setProjTitle('');
         setProjIndustry('');
+        setProjClientName('');
         setProjSummary('');
         setProjImage('/services/web-dev.jpg');
+        setProjVideoUrl('');
+        setProjLiveUrl('');
+        setProjMetrics('Speed: 0.8s, Delivery: 5 Days, Score: 99/100');
         setProjTags('Next.js 16, MySQL, Cloud, Tailwind CSS');
         refreshAllData();
       } else {
@@ -408,8 +462,15 @@ export default function AdminPage() {
     setEditingProjectId(String(proj.id));
     setProjTitle(proj.title);
     setProjIndustry(proj.clientIndustry);
+    setProjCategory(proj.category || 'Web Platforms');
+    setProjClientName(proj.clientName || '');
     setProjSummary(proj.summary);
-    if (proj.imageUrl) setProjImage(proj.imageUrl);
+    setProjImage(proj.imageUrl || '/services/web-dev.jpg');
+    setProjVideoUrl(proj.videoUrl || '');
+    setProjLiveUrl(proj.liveUrl || '');
+    if (Array.isArray(proj.impactMetrics) && proj.impactMetrics.length > 0) {
+      setProjMetrics(proj.impactMetrics.map((m) => `${m.label}: ${m.value}`).join(', '));
+    }
     if (Array.isArray(proj.tags)) setProjTags(proj.tags.join(', '));
     const formElement = document.getElementById('project-form-card');
     if (formElement) {
@@ -421,9 +482,101 @@ export default function AdminPage() {
     setEditingProjectId(null);
     setProjTitle('');
     setProjIndustry('');
+    setProjClientName('');
     setProjSummary('');
     setProjImage('/services/web-dev.jpg');
+    setProjVideoUrl('');
+    setProjLiveUrl('');
+    setProjMetrics('Speed: 0.8s, Delivery: 5 Days, Score: 99/100');
     setProjTags('Next.js 16, MySQL, Cloud, Tailwind CSS');
+  };
+
+  // Review / Testimonial Handlers
+  const handleSaveReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!revAuthor || !revCompany || !revQuote) return;
+    setSavingReview(true);
+    setNotifyMsg(null);
+
+    const isEditing = editingReviewId !== null;
+    try {
+      const res = await fetch('/api/testimonials', {
+        method: isEditing ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...(isEditing ? { id: editingReviewId } : {}),
+          author: revAuthor,
+          role: revRole,
+          company: revCompany,
+          city: revCity,
+          rating: revRating,
+          quote: revQuote,
+          videoUrl: revVideoUrl,
+          avatarUrl: revAvatarUrl,
+          projectUrl: revProjectUrl,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setNotifyMsg({
+          type: 'success',
+          text: isEditing
+            ? `Review by "${revAuthor}" updated!`
+            : `Client review by "${revAuthor}" added to website!`,
+        });
+        handleCancelEditReview();
+        refreshAllData();
+      } else {
+        setNotifyMsg({ type: 'error', text: data.message || 'Error saving review.' });
+      }
+    } catch {
+      setNotifyMsg({ type: 'error', text: 'Network error saving client review.' });
+    } finally {
+      setSavingReview(false);
+    }
+  };
+
+  const handleStartEditReview = (rev: TestimonialItem) => {
+    setEditingReviewId(rev.id ?? null);
+    setRevAuthor(rev.author);
+    setRevRole(rev.role || 'Owner');
+    setRevCompany(rev.company);
+    setRevCity(rev.city || '');
+    setRevRating(rev.rating || 5);
+    setRevQuote(rev.quote);
+    setRevVideoUrl(rev.videoUrl || '');
+    setRevAvatarUrl(rev.avatarUrl || '');
+    setRevProjectUrl(rev.projectUrl || '');
+    const formEl = document.getElementById('review-form-card');
+    if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleCancelEditReview = () => {
+    setEditingReviewId(null);
+    setRevAuthor('');
+    setRevRole('Owner / Director');
+    setRevCompany('');
+    setRevCity('');
+    setRevRating(5);
+    setRevQuote('');
+    setRevVideoUrl('');
+    setRevAvatarUrl('');
+    setRevProjectUrl('');
+  };
+
+  const handleDeleteReview = async (id: number, author: string) => {
+    if (!confirm(`Are you sure you want to delete review by "${author}"?`)) return;
+    try {
+      const res = await fetch(`/api/testimonials?id=${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        if (editingReviewId === id) handleCancelEditReview();
+        setNotifyMsg({ type: 'success', text: `Review by "${author}" deleted.` });
+        refreshAllData();
+      }
+    } catch {
+      setNotifyMsg({ type: 'error', text: 'Error deleting review.' });
+    }
   };
 
   const handleDeleteProject = async (id: string | number, title: string) => {
@@ -463,6 +616,7 @@ export default function AdminPage() {
           logoUrl: brandLogoUrl,
           category: brandCategory,
           websiteUrl: brandWebsite,
+          videoUrl: brandVideoUrl,
         }),
       });
 
@@ -480,6 +634,7 @@ export default function AdminPage() {
         setBrandLogoUrl('');
         setBrandCategory('Technology');
         setBrandWebsite('https://');
+        setBrandVideoUrl('');
         refreshAllData();
       } else {
         setNotifyMsg({ type: 'error', text: data.message || 'Error saving brand.' });
@@ -498,6 +653,7 @@ export default function AdminPage() {
     setBrandLogoUrl(brand.logoUrl || '');
     setBrandCategory(brand.category || 'Technology');
     setBrandWebsite(brand.websiteUrl || 'https://');
+    setBrandVideoUrl(brand.videoUrl || '');
     const formElement = document.getElementById('brand-form-card');
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -511,6 +667,7 @@ export default function AdminPage() {
     setBrandLogoUrl('');
     setBrandCategory('Technology');
     setBrandWebsite('https://');
+    setBrandVideoUrl('');
   };
 
   // Delete Brand
@@ -637,6 +794,7 @@ export default function AdminPage() {
           author: blogAuthor,
           readTime: blogReadTime,
           image: blogImage,
+          videoUrl: blogVideoUrl,
           summary: blogSummary,
           content: blogContent || blogSummary,
           tags: tagsArray,
@@ -653,6 +811,7 @@ export default function AdminPage() {
         });
         setEditingBlogId(null);
         setBlogTitle('');
+        setBlogVideoUrl('');
         setBlogSummary('');
         setBlogContent('');
         refreshAllData();
@@ -673,6 +832,7 @@ export default function AdminPage() {
     setBlogAuthor(b.author || 'Zenith Tech Team');
     setBlogReadTime(b.readTime || '5 min read');
     setBlogImage(b.image || '/services/web-dev.jpg');
+    setBlogVideoUrl(b.videoUrl || '');
     setBlogSummary(b.summary);
     setBlogContent(b.content || b.summary);
     if (Array.isArray(b.tags)) setBlogTags(b.tags.join(', '));
@@ -685,6 +845,7 @@ export default function AdminPage() {
   const handleCancelEditBlog = () => {
     setEditingBlogId(null);
     setBlogTitle('');
+    setBlogVideoUrl('');
     setBlogSummary('');
     setBlogContent('');
   };
@@ -1011,6 +1172,22 @@ export default function AdminPage() {
             </button>
 
             <button
+              onClick={() => setActiveTab('reviews')}
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${activeTab === 'reviews'
+                  ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white shadow-md shadow-orange-500/20'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white'
+                }`}
+            >
+              <div className="flex items-center gap-2.5">
+                <Star className="w-4 h-4" />
+                <span>Client Reviews</span>
+              </div>
+              <span className="px-2 py-0.5 rounded-md text-[10px] bg-black/20 text-white font-mono font-bold">
+                {reviews.length}
+              </span>
+            </button>
+
+            <button
               onClick={() => setActiveTab('brands')}
               className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${activeTab === 'brands'
                   ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white shadow-md shadow-orange-500/20'
@@ -1137,10 +1314,13 @@ export default function AdminPage() {
           <div className="flex items-center gap-2">
             <h2 className="text-base font-black text-slate-900 dark:text-white capitalize">
               {activeTab === 'overview' && 'System Overview & Analytics'}
-              {activeTab === 'projects' && 'Work & Portfolio Manager'}
+              {activeTab === 'projects' && 'Work, Videos & Portfolio Manager'}
+              {activeTab === 'reviews' && 'Client Reviews & Video Testimonials'}
               {activeTab === 'brands' && 'Our Partner Brands Manager'}
               {activeTab === 'careers' && 'Careers & Job Postings Manager'}
+              {activeTab === 'blogs' && 'Blogs & Insights Manager'}
               {activeTab === 'leads' && 'Website Client Inquiries & Leads'}
+              {activeTab === 'security' && 'Security & Admin Authority'}
             </h2>
           </div>
 
@@ -1248,6 +1428,15 @@ export default function AdminPage() {
                     </button>
 
                     <button
+                      onClick={() => setActiveTab('reviews')}
+                      className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 hover:border-orange-500 text-left transition-colors cursor-pointer group"
+                    >
+                      <Star className="w-5 h-5 text-amber-500 mb-1.5 group-hover:scale-110 transition-transform" />
+                      <p className="text-xs font-bold text-slate-900 dark:text-white">Add Review</p>
+                      <p className="text-[10px] text-slate-400">Hindi & Video</p>
+                    </button>
+
+                    <button
                       onClick={() => setActiveTab('brands')}
                       className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 hover:border-orange-500 text-left transition-colors cursor-pointer group"
                     >
@@ -1345,7 +1534,7 @@ export default function AdminPage() {
                 </div>
 
                 <form onSubmit={handleSaveProject} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         Project Title *
@@ -1355,7 +1544,20 @@ export default function AdminPage() {
                         required
                         value={projTitle}
                         onChange={(e) => setProjTitle(e.target.value)}
-                        placeholder="e.g. Next-Gen FinTech Portal"
+                        placeholder="e.g. Verma Coaching App & Portal"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Client Name / City (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={projClientName}
+                        onChange={(e) => setProjClientName(e.target.value)}
+                        placeholder="e.g. राजेश वर्मा, Etawah (UP)"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
                       />
                     </div>
@@ -1369,7 +1571,7 @@ export default function AdminPage() {
                         required
                         value={projIndustry}
                         onChange={(e) => setProjIndustry(e.target.value)}
-                        placeholder="e.g. FinTech & Payments"
+                        placeholder="e.g. Coaching & Education"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
                       />
                     </div>
@@ -1388,6 +1590,40 @@ export default function AdminPage() {
                         <option value="E-Commerce">E-Commerce</option>
                         <option value="Performance Growth">Performance Growth</option>
                       </select>
+                    </div>
+                  </div>
+
+                  {/* Video Link & Live Website URL */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                        <Video className="w-3.5 h-3.5 text-rose-500" />
+                        <span>Work Demo Video Link (YouTube, Shorts, Reels, Drive, MP4)</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={projVideoUrl}
+                        onChange={(e) => setProjVideoUrl(e.target.value)}
+                        placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                      <p className="text-[10px] text-slate-400 mt-1">
+                        Paste any YouTube / Shorts / Instagram Reel / Google Drive / MP4 link to show a &ldquo;Watch Video&rdquo; button.
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-emerald-500" />
+                        <span>Live Website / Play Store Link (Optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={projLiveUrl}
+                        onChange={(e) => setProjLiveUrl(e.target.value)}
+                        placeholder="https://client-website.in or Play Store link"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
                     </div>
                   </div>
 
@@ -1449,17 +1685,32 @@ export default function AdminPage() {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      Technologies Used (Comma-separated)
-                    </label>
-                    <input
-                      type="text"
-                      value={projTags}
-                      onChange={(e) => setProjTags(e.target.value)}
-                      placeholder="Next.js 16, MySQL, Cloudflare, Tailwind CSS"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Result / Impact Highlights (Label: Value, comma-separated)
+                      </label>
+                      <input
+                        type="text"
+                        value={projMetrics}
+                        onChange={(e) => setProjMetrics(e.target.value)}
+                        placeholder="Speed: 0.8s, Delivery: 5 Days, Rating: 5.0★"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Technologies Used (Comma-separated)
+                      </label>
+                      <input
+                        type="text"
+                        value={projTags}
+                        onChange={(e) => setProjTags(e.target.value)}
+                        placeholder="Next.js 16, MySQL, Cloudflare, Tailwind CSS"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
                   </div>
 
                   <div className="pt-2 flex items-center justify-end gap-3">
@@ -1511,9 +1762,21 @@ export default function AdminPage() {
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400">
-                            {proj.clientIndustry}
-                          </span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400">
+                              {proj.clientIndustry}
+                            </span>
+                            {proj.videoUrl && (
+                              <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-500 text-[10px] font-bold flex items-center gap-1">
+                                <Video className="w-3 h-3" /> Video
+                              </span>
+                            )}
+                            {proj.liveUrl && (
+                              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 text-[10px] font-bold flex items-center gap-1">
+                                <Globe className="w-3 h-3" /> Live Link
+                              </span>
+                            )}
+                          </div>
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => handleStartEditProject(proj)}
@@ -1554,6 +1817,271 @@ export default function AdminPage() {
                         >
                           View Live ↗
                         </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 2.5 CLIENT REVIEWS & VIDEO TESTIMONIALS TAB */}
+          {activeTab === 'reviews' && (
+            <div className="space-y-8">
+              <div
+                id="review-form-card"
+                className={`p-6 rounded-2xl bg-white dark:bg-[#0b152d] border transition-all shadow-xs ${
+                  editingReviewId
+                    ? 'border-amber-400 dark:border-amber-500/50 ring-2 ring-amber-400/20'
+                    : 'border-slate-200 dark:border-slate-800'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2">
+                    {editingReviewId ? (
+                      <Pencil className="w-5 h-5 text-amber-500" />
+                    ) : (
+                      <MessageSquareQuote className="w-5 h-5 text-amber-500" />
+                    )}
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span>{editingReviewId ? 'Edit Client Review' : 'Add New Client Review / Video Testimonial'}</span>
+                        {editingReviewId && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                            Editing ID #{editingReviewId}
+                          </span>
+                        )}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Hindi ya English me client ka naam, review, photo aur video testimonial link add karein
+                      </p>
+                    </div>
+                  </div>
+
+                  {editingReviewId && (
+                    <button
+                      type="button"
+                      onClick={handleCancelEditReview}
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>Cancel Edit</span>
+                    </button>
+                  )}
+                </div>
+
+                <form onSubmit={handleSaveReview} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Client Name * (Hindi/English)
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={revAuthor}
+                        onChange={(e) => setRevAuthor(e.target.value)}
+                        placeholder="e.g. राजेश वर्मा (Rajesh Verma)"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Role / Designation
+                      </label>
+                      <input
+                        type="text"
+                        value={revRole}
+                        onChange={(e) => setRevRole(e.target.value)}
+                        placeholder="e.g. Director / Owner / Doctor"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Business / Company Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={revCompany}
+                        onChange={(e) => setRevCompany(e.target.value)}
+                        placeholder="e.g. वर्मा कोचिंग क्लासेज"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        City / State
+                      </label>
+                      <input
+                        type="text"
+                        value={revCity}
+                        onChange={(e) => setRevCity(e.target.value)}
+                        placeholder="e.g. इटावा, उत्तर प्रदेश"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                        <Video className="w-3.5 h-3.5 text-rose-500" />
+                        <span>Video Review Link (Optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={revVideoUrl}
+                        onChange={(e) => setRevVideoUrl(e.target.value)}
+                        placeholder="YouTube / Shorts / Reel / MP4 link"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-emerald-500" />
+                        <span>Client Project / Website Link (Optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={revProjectUrl}
+                        onChange={(e) => setRevProjectUrl(e.target.value)}
+                        placeholder="https://client-website.in"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Star Rating
+                      </label>
+                      <select
+                        value={revRating}
+                        onChange={(e) => setRevRating(Number(e.target.value))}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      >
+                        <option value={5}>★★★★★ 5.0 Stars</option>
+                        <option value={4}>★★★★☆ 4.0 Stars</option>
+                        <option value={3}>★★★☆☆ 3.0 Stars</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Client Avatar Photo Upload */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Client Photo / Logo (Optional)
+                    </label>
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                      <label className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all">
+                        {uploadingReviewAvatar ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                        <span>{uploadingReviewAvatar ? 'Uploading...' : 'Upload Client Photo'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleImageUpload(e, 'review')}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={revAvatarUrl}
+                        onChange={(e) => setRevAvatarUrl(e.target.value)}
+                        placeholder="Photo URL or upload with button..."
+                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Client Review Message * (Hindi / Hinglish / English)
+                    </label>
+                    <textarea
+                      required
+                      rows={3}
+                      value={revQuote}
+                      onChange={(e) => setRevQuote(e.target.value)}
+                      placeholder="e.g. ज़ेनिथ वेब वर्क्स ने हमारी वेबसाइट सिर्फ 5 दिन में तैयार कर दी और अब रोज़ कस्टमर कॉल आते हैं..."
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500 resize-none"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex items-center justify-end gap-3">
+                    {editingReviewId && (
+                      <button
+                        type="button"
+                        onClick={handleCancelEditReview}
+                        className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={savingReview}
+                      className="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 shadow-md shadow-orange-500/25 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    >
+                      {savingReview ? <Loader2 className="w-4 h-4 animate-spin" /> : <Star className="w-4 h-4" />}
+                      <span>{editingReviewId ? 'Save & Update Review' : 'Publish Client Review'}</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              {/* Active Reviews List */}
+              <div className="p-6 rounded-2xl bg-white dark:bg-[#0b152d] border border-slate-200 dark:border-slate-800 shadow-xs">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">
+                  Published Client Reviews ({reviews.length})
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {reviews.map((rev, idx) => (
+                    <div
+                      key={rev.id || idx}
+                      className="p-4 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2 mb-2">
+                          <div>
+                            <h4 className="text-sm font-bold text-slate-900 dark:text-white">{rev.author}</h4>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                              {rev.role}, {rev.company} {rev.city ? `• ${rev.city}` : ''}
+                            </p>
+                          </div>
+                          {rev.id && (
+                            <div className="flex items-center gap-1">
+                              <button
+                                onClick={() => handleStartEditReview(rev)}
+                                className="p-1.5 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/40 cursor-pointer"
+                                title="Edit Review"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDeleteReview(rev.id!, rev.author)}
+                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                                title="Delete Review"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                          &ldquo;{rev.quote}&rdquo;
+                        </p>
+                      </div>
+                      <div className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
+                        <span className="text-amber-500 font-bold">{'★'.repeat(rev.rating || 5)}</span>
+                        <div className="flex items-center gap-2">
+                          {rev.videoUrl && <span className="text-rose-500 font-bold">Video Link ✓</span>}
+                          {rev.projectUrl && <span className="text-emerald-500 font-bold">Project Link ✓</span>}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -1702,6 +2230,20 @@ export default function AdminPage() {
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                      <Video className="w-3.5 h-3.5 text-rose-500" />
+                      <span>Brand Showcase Video Link (Optional — YouTube / Reel / MP4)</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={brandVideoUrl}
+                      onChange={(e) => setBrandVideoUrl(e.target.value)}
+                      placeholder="https://youtu.be/... (Shows 'Watch Video' button on Brand card)"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                    />
                   </div>
 
                   <div>
@@ -2277,6 +2819,20 @@ export default function AdminPage() {
                         </label>
                       </div>
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                      <Video className="w-3.5 h-3.5 text-rose-500" />
+                      <span>Demo / Tutorial Video Link (Optional — YouTube / Shorts / MP4)</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={blogVideoUrl}
+                      onChange={(e) => setBlogVideoUrl(e.target.value)}
+                      placeholder="https://www.youtube.com/watch?v=..."
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+                    />
                   </div>
 
                   <div>

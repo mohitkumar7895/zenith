@@ -40,7 +40,7 @@ export default function HeroSection() {
                 {/* Main Headline */}
                 <h1 className="text-[26px] xs:text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] sm:leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
                   Top Website &amp; App Development Company{' '}
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500">
+                  <span className="block theme-gradient-text">
                     We Build Ideas For A Better Web.
                   </span>
                 </h1>
@@ -75,7 +75,7 @@ export default function HeroSection() {
                   {/* 3. Online Quote / Consultation */}
                   <button
                     onClick={() => openConsultationModal()}
-                    className="px-6 py-3.5 sm:py-4 rounded-xl text-xs xs:text-sm sm:text-base font-bold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 transition-all duration-300 shadow-xl shadow-orange-500/35 hover:shadow-orange-500/50 active:scale-95 flex items-center justify-center gap-2 group/btn cursor-pointer"
+                    className="px-6 py-3.5 sm:py-4 rounded-xl text-xs xs:text-sm sm:text-base font-bold text-white theme-gradient-bg transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 group/btn cursor-pointer"
                   >
                     <span>Get Free Quote</span>
                     <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover/btn:translate-x-1 transition-transform" />

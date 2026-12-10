@@ -27,7 +27,7 @@ export default function AboutPage() {
     {
       name: 'Mohit Kumar',
       gender: 'male',
-      role: 'Founder & Chief Architect',
+      role: 'Co-Founder & Chief Architect',
       specialty: 'Next.js 16, MySQL Clustering, Distributed Systems',
       experience: '8+ Years Tech Architecture',
       gradient: 'from-amber-500 via-orange-500 to-amber-600',
@@ -35,7 +35,7 @@ export default function AboutPage() {
       avatarType: 'aryan',
     },
     {
-      name: 'Rachita Saxsena',
+      name: 'Rachita Saxena',
       gender: 'female',
       role: 'Lead UI/UX & Brand Director',
       specialty: 'Design Systems, Micro-Interactions, Conversion UX',
@@ -45,9 +45,9 @@ export default function AboutPage() {
       avatarType: 'ananya',
     },
     {
-      name: 'Ranjnaa Sharmaa',
+      name: 'Dhani Ram Singh',
       gender: 'male',
-      role: 'Senior Full-Stack & Cloud Lead',
+      role: 'Co-Founder & Full-Stack Lead',
       specialty: 'Node.js, Laravel 11, Cloudflare Edge, DevOps',
       experience: '6+ Years Full-Stack Engineering',
       gradient: 'from-blue-500 via-cyan-500 to-teal-500',
@@ -55,7 +55,7 @@ export default function AboutPage() {
       avatarType: 'rohan',
     },
     {
-      name: 'Shashii Kumarie',
+      name: 'Shashi Kumari',
       gender: 'female',
       role: 'Head of Mobile & Growth',
       specialty: 'Android Native (Kotlin), Flutter, Google & Meta Ads',

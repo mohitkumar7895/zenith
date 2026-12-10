@@ -9,6 +9,7 @@ export interface BrandItem {
   description?: string;
   logoUrl?: string;
   websiteUrl?: string;
+  videoUrl?: string;
   category?: string;
   createdAt?: string;
 }
@@ -64,7 +65,7 @@ export async function GET() {
     }
 
     const [rows] = await db.query<RowDataPacket[]>(
-      'SELECT id, name, description, logoUrl, websiteUrl, category, createdAt FROM brands ORDER BY id ASC'
+      'SELECT id, name, description, logoUrl, websiteUrl, videoUrl, category, createdAt FROM brands ORDER BY id ASC'
     );
 
     if (Array.isArray(rows) && rows.length > 0) {
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
   try {
     await initializeDatabase();
     const body = await request.json();
-    const { name, description, logoUrl, websiteUrl, category } = body;
+    const { name, description, logoUrl, websiteUrl, videoUrl, category } = body;
 
     if (!name) {
       return NextResponse.json({ success: false, message: 'Brand name is required.' }, { status: 400 });
@@ -95,8 +96,8 @@ export async function POST(request: NextRequest) {
 
     const db = getDbPool();
     const [result] = await db.execute<ResultSetHeader>(
-      'INSERT INTO brands (name, description, logoUrl, websiteUrl, category) VALUES (?, ?, ?, ?, ?)',
-      [name, description || '', logoUrl || null, websiteUrl || null, category || 'Enterprise Client']
+      'INSERT INTO brands (name, description, logoUrl, websiteUrl, videoUrl, category) VALUES (?, ?, ?, ?, ?, ?)',
+      [name, description || '', logoUrl || null, websiteUrl || null, videoUrl || null, category || 'Enterprise Client']
     );
 
     return NextResponse.json(
@@ -109,6 +110,7 @@ export async function POST(request: NextRequest) {
           description,
           logoUrl,
           websiteUrl,
+          videoUrl,
           category: category || 'Enterprise Client',
         },
       },
@@ -149,7 +151,7 @@ export async function PUT(request: NextRequest) {
   try {
     await initializeDatabase();
     const body = await request.json();
-    const { id, name, description, logoUrl, websiteUrl, category } = body;
+    const { id, name, description, logoUrl, websiteUrl, videoUrl, category } = body;
 
     if (!id || !name) {
       return NextResponse.json(
@@ -160,12 +162,13 @@ export async function PUT(request: NextRequest) {
 
     const db = getDbPool();
     await db.execute(
-      'UPDATE brands SET name = ?, description = ?, logoUrl = ?, websiteUrl = ?, category = ? WHERE id = ?',
+      'UPDATE brands SET name = ?, description = ?, logoUrl = ?, websiteUrl = ?, videoUrl = ?, category = ? WHERE id = ?',
       [
         name.trim(),
         description || '',
         logoUrl || null,
         websiteUrl || null,
+        videoUrl || null,
         category || 'Enterprise Client',
         id,
       ]
@@ -180,6 +183,7 @@ export async function PUT(request: NextRequest) {
         description,
         logoUrl,
         websiteUrl,
+        videoUrl,
         category: category || 'Enterprise Client',
       },
     });

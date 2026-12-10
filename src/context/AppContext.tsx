@@ -9,9 +9,13 @@ interface Notification {
   message: string;
 }
 
+export type AccentTheme = 'amber' | 'indigo' | 'emerald' | 'cyan';
+
 interface AppContextType {
   theme: 'dark' | 'light';
   toggleTheme: () => void;
+  accentTheme: AccentTheme;
+  setAccentTheme: (accent: AccentTheme) => void;
   isModalOpen: boolean;
   selectedService: string;
   isSubmitting: boolean;
@@ -28,13 +32,14 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [accentTheme, _setAccentTheme] = useState<AccentTheme>('amber');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Custom Website Development');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [dbStatus, setDbStatus] = useState<DbStatus | null>(null);
   const [notifications, setNotifications] = useState<Notification[]>([]);
 
-  // Initialize theme from storage and sync DOM
+  // Initialize theme and accent palette from storage and sync DOM
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem('zenith_theme') as 'dark' | 'light' | null;
@@ -47,8 +52,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
         document.documentElement.classList.remove('dark');
         document.documentElement.setAttribute('data-theme', 'light');
       }
+
+      const savedAccent = localStorage.getItem('zenith_accent') as AccentTheme | null;
+      const validAccents: AccentTheme[] = ['amber', 'indigo', 'emerald', 'cyan'];
+      const initialAccent = savedAccent && validAccents.includes(savedAccent) ? savedAccent : 'amber';
+      _setAccentTheme(initialAccent);
+      document.documentElement.setAttribute('data-accent', initialAccent);
     } catch (_) {}
   }, []);
+
+  const setAccentTheme = (accent: AccentTheme) => {
+    _setAccentTheme(accent);
+    try {
+      localStorage.setItem('zenith_accent', accent);
+      document.documentElement.setAttribute('data-accent', accent);
+    } catch (_) {}
+  };
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -153,6 +172,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       value={{
         theme,
         toggleTheme,
+        accentTheme,
+        setAccentTheme,
         isModalOpen,
         selectedService,
         isSubmitting,

@@ -12,47 +12,26 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Zenith Web Works | Best Website & App Development Company | Call +91 7895094129',
+    default: 'Zenith Web Works | Website & App Development Company India',
     template: '%s | Zenith Web Works',
   },
   description:
-    'Top custom website & Android mobile app development company. Fast 3-7 day delivery, free 1-year hosting & 100% source code ownership. Call or WhatsApp +91 7895094129 / +91 9193648939 for instant free quotation!',
+    'Custom Next.js websites, Android mobile apps, e-commerce stores & business CRMs delivered in 3-7 days with free 1-year hosting and 100% code ownership. Call +91 7895094129.',
   keywords: [
     'Zenith Web Works',
     'Website Development Company in India',
     'Best Website Development Company',
-    'Website Banwane Ke Liye Sampark Karein',
-    'Website Banane Wale Ka Number',
-    'Android App Development Company',
-    'Hire Dedicated Web Developers',
-    'Outsource Software Development India',
-    'Next.js Development Agency',
-    'React Full-Stack Developers',
+    'Android App Development Company India',
     'Custom Web App & CRM Solutions',
-    'Low Cost Website Development India',
-    'Ecommerce Website Design Company',
-    'UI UX Graphic Design Agency',
-    'SEO & Technical Performance Optimization',
-    'Cloudflare & Cloud Hosting Setup',
-    'Call 7895094129',
-    'Call 9193648939',
-    '7895094129',
-    '9193648939',
-    'Zenith Web Works Contact Number',
-    'Website Development Helpline 7895094129',
-    'Software Developer UP Bihar Delhi Phone Number',
-    'Website Banane Ke Liye Kisse Sampark Karein',
-    'Kam Kharch Me Website Banane Wale',
-    'Coaching Institute Website Developer',
-    'School Website Development Agency',
-    'Hospital Clinic Doctor Website Design',
-    'Online Shopping Store Developer India',
-    'Shopify and Custom Ecommerce Web App',
+    'E-Commerce Website Design Company',
+    'Next.js Development Agency',
     'Website Designer in Etawah UP',
-    'Software Company in Etawah Bharthana',
-    'Best Web Developer Near Me',
+    'Software Development Company Uttar Pradesh',
     'Affordable Web Design for Small Business',
-    'Website Developer Phone Number 7895094129',
+    'Coaching Institute Website & App Developer',
+    'Hospital Clinic Doctor Website Design',
+    'Local SEO & Google Maps Ranking India',
+    'Hire Dedicated Web Developers India',
   ],
   authors: [{ name: 'Zenith Web Works', url: siteUrl }],
   creator: 'Zenith Web Works',
@@ -74,7 +53,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: 'Zenith Web Works',
-    title: 'Zenith Web Works | Best Website & App Development Company | Call +91 7895094129',
+    title: 'Zenith Web Works | Website & App Development Company India',
     description:
       'High-speed custom websites, Android applications, and bespoke software systems. Fast 3-7 days delivery with 100% code ownership. Call +91 7895094129 for instant quotation.',
     images: [
@@ -88,7 +67,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zenith Web Works | Best Website & App Development Company | Call +91 7895094129',
+    title: 'Zenith Web Works | Website & App Development Company India',
     description:
       'High-speed websites & Android apps delivered in 3-7 days with 100% code ownership. Call +91 7895094129.',
     images: ['/icon.png'],
@@ -159,12 +138,12 @@ const jsonLdSchema = {
       ],
     },
     {
-      '@type': 'ProfessionalService',
+      '@type': ['LocalBusiness', 'ProfessionalService'],
       '@id': `${siteUrl}/#service`,
       name: 'Zenith Web Works',
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
-      image: `${siteUrl}/icon.png`,
+      image: `${siteUrl}/hero-bg.jpg`,
       telephone: '+917895094129',
       hasMap: 'https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah',
       sameAs: [
@@ -203,6 +182,22 @@ const jsonLdSchema = {
         bestRating: '5',
         worstRating: '1',
       },
+      review: [
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Rajesh Verma' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
+          reviewBody:
+            'Zenith Web Works built our coaching institute website and student admission portal in just 5 days. We receive consistent inquiries from Google every day.',
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Dr. Priya Mishra' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
+          reviewBody:
+            'Our clinic website and online appointment system are ultra-fast. Patients find us directly on Google Maps and book visits via call and WhatsApp.',
+        },
+      ],
       areaServed: [
         { '@type': 'Country', name: 'India' },
         { '@type': 'AdministrativeArea', name: 'Uttar Pradesh' },
@@ -295,6 +290,12 @@ export default function RootLayout({
                 } else {
                   document.documentElement.classList.add('dark');
                   document.documentElement.setAttribute('data-theme', 'dark');
+                }
+                const a = localStorage.getItem('zenith_accent');
+                if (a === 'amber' || a === 'indigo' || a === 'emerald' || a === 'cyan') {
+                  document.documentElement.setAttribute('data-accent', a);
+                } else {
+                  document.documentElement.setAttribute('data-accent', 'amber');
                 }
               } catch (_) {}
             `,

@@ -33,7 +33,7 @@ export default function HomeLeadCapture() {
     setError('');
 
     if (!formData.fullName.trim() || !formData.phoneNumber.trim()) {
-      setError('Kripya apna naam aur mobile number enter karein.');
+      setError('Please enter your name and mobile number.');
       return;
     }
 
@@ -103,14 +103,14 @@ export default function HomeLeadCapture() {
             </div>
 
             <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              Website Ya App Banwani Hai?{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500">
-                Direct Baat Karein.
+              Need a Website or Mobile App?{' '}
+              <span className="theme-gradient-text">
+                Talk Directly With Us.
               </span>
             </h2>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Middleman ya sales agents ke chakkar me na padein. Direct hamare technical lead aur co-founders se phone ya WhatsApp par baat karein. Instant technical scope aur live demo milega.
+              Skip the middlemen and sales agents. Speak directly with our technical founders via phone or WhatsApp for instant scoping, transparent pricing, and live project demos.
             </p>
 
             {/* Direct Calling Cards */}
@@ -181,7 +181,7 @@ export default function HomeLeadCapture() {
                     Inquiry Sent Directly to 7895094129!
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
-                    Shukriya <strong>{formData.fullName}</strong>. Aapki details seedhe Founder Dhani Ram Singh ke mobile number <strong>(+91 7895094129)</strong> par dispatch ho chuki hain. Hum agle 5-10 minute me call karenge.
+                    Thank you <strong>{formData.fullName}</strong>. Your inquiry has been dispatched directly to Founder Dhani Ram Singh <strong>(+91 7895094129)</strong>. We will call you back within 5–10 minutes.
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
@@ -230,7 +230,7 @@ export default function HomeLeadCapture() {
                       <span>Request Free Call Back / Estimate</span>
                     </h3>
                     <p className="text-xs text-slate-400 mt-1">
-                      Apni detail enter karein, hum turant call karke scope aur timeline bataenge.
+                      Share your details and our engineering lead will call you back with scope &amp; timeline.
                     </p>
                   </div>
 
@@ -244,7 +244,7 @@ export default function HomeLeadCapture() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                       <label className="block text-xs font-semibold text-slate-300 mb-1">
-                        Aapka Naam <span className="text-rose-400">*</span>
+                        Your Name <span className="text-rose-400">*</span>
                       </label>
                       <input
                         type="text"
@@ -291,13 +291,13 @@ export default function HomeLeadCapture() {
 
                     <div>
                       <label className="block text-xs font-semibold text-slate-300 mb-1">
-                        Aapka City / Location
+                        Your City / Location
                       </label>
                       <input
                         type="text"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        placeholder="e.g. Lucknow, Noida, Patna"
+                        placeholder="e.g. Lucknow, Noida, Delhi, Mumbai"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
                       />
                     </div>
@@ -311,7 +311,7 @@ export default function HomeLeadCapture() {
                       rows={2}
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      placeholder="e.g. Coaching institute website chahiye jisme online admission aur WhatsApp button ho..."
+                      placeholder="e.g. Need a business website or mobile app with online booking and WhatsApp integration..."
                       className="w-full px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 resize-none"
                     />
                   </div>
@@ -319,7 +319,7 @@ export default function HomeLeadCapture() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl shadow-orange-500/30 transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full py-3 px-4 rounded-xl theme-gradient-bg text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {submitting ? (
                       <span>Sending Request...</span>

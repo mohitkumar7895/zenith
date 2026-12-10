@@ -101,14 +101,18 @@ export async function initializeDatabase(): Promise<boolean> {
         description TEXT,
         logoUrl VARCHAR(255) DEFAULT NULL,
         websiteUrl VARCHAR(255) DEFAULT NULL,
+        videoUrl VARCHAR(500) DEFAULT NULL,
         category VARCHAR(100) DEFAULT 'Enterprise Client',
         createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     `);
 
-    // Ensure description column exists in brands if table was created previously
+    // Ensure description & videoUrl columns exist in brands if table was created previously
     try {
       await db.query(`ALTER TABLE brands ADD COLUMN description TEXT AFTER name;`);
+    } catch {}
+    try {
+      await db.query(`ALTER TABLE brands ADD COLUMN videoUrl VARCHAR(500) DEFAULT NULL AFTER websiteUrl;`);
     } catch {}
 
     // Seed/Update requested brands
@@ -182,18 +186,89 @@ export async function initializeDatabase(): Promise<boolean> {
         id VARCHAR(100) PRIMARY KEY,
         title VARCHAR(200) NOT NULL,
         clientIndustry VARCHAR(150) NOT NULL,
+        category VARCHAR(100) DEFAULT 'Web Platforms',
+        clientName VARCHAR(150) DEFAULT NULL,
         summary TEXT NOT NULL,
         impactMetrics JSON,
         tags JSON,
         imageUrl VARCHAR(255) DEFAULT NULL,
+        videoUrl VARCHAR(500) DEFAULT NULL,
+        liveUrl VARCHAR(500) DEFAULT NULL,
         createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     `);
 
-    // Ensure imageUrl column exists if table was created in an earlier migration
-    try {
-      await db.query(`ALTER TABLE case_studies ADD COLUMN imageUrl VARCHAR(255) DEFAULT NULL;`);
-    } catch {}
+    // Ensure extra columns exist if table was created in an earlier migration
+    try { await db.query(`ALTER TABLE case_studies ADD COLUMN imageUrl VARCHAR(255) DEFAULT NULL;`); } catch {}
+    try { await db.query(`ALTER TABLE case_studies ADD COLUMN category VARCHAR(100) DEFAULT 'Web Platforms';`); } catch {}
+    try { await db.query(`ALTER TABLE case_studies ADD COLUMN clientName VARCHAR(150) DEFAULT NULL;`); } catch {}
+    try { await db.query(`ALTER TABLE case_studies ADD COLUMN videoUrl VARCHAR(500) DEFAULT NULL;`); } catch {}
+    try { await db.query(`ALTER TABLE case_studies ADD COLUMN liveUrl VARCHAR(500) DEFAULT NULL;`); } catch {}
+
+    // Table: Testimonials / Client Reviews (Hindi & Indian names + optional video review)
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS testimonials (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        author VARCHAR(150) NOT NULL,
+        role VARCHAR(150) NOT NULL DEFAULT 'Business Owner',
+        company VARCHAR(150) NOT NULL,
+        city VARCHAR(120) DEFAULT NULL,
+        quote TEXT NOT NULL,
+        rating TINYINT NOT NULL DEFAULT 5,
+        videoUrl VARCHAR(500) DEFAULT NULL,
+        avatarUrl VARCHAR(255) DEFAULT NULL,
+        projectUrl VARCHAR(500) DEFAULT NULL,
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    // Seed default English reviews with Indian client names if empty
+    const [reviewRows] = await db.query('SELECT id FROM testimonials LIMIT 1');
+    if (Array.isArray(reviewRows) && reviewRows.length === 0) {
+      await db.execute(`
+        INSERT INTO testimonials (author, role, company, city, quote, rating) VALUES
+        (
+          'Rajesh Verma',
+          'Director',
+          'Verma Coaching Classes',
+          'Etawah, Uttar Pradesh',
+          'Zenith Web Works built our coaching institute website and student admission portal in just 5 days. We now receive consistent student inquiries and direct phone calls from Google every day.',
+          5
+        ),
+        (
+          'Dr. Priya Mishra',
+          'Founder & Chief Physician',
+          'Arogya Health Clinic',
+          'Kanpur, Uttar Pradesh',
+          'Our clinic website and online appointment booking system are ultra-fast and easy for patients to use. Patients find us directly on Google Maps and book visits via call and WhatsApp.',
+          5
+        ),
+        (
+          'Vikas Gupta',
+          'Founder',
+          'Gupta Fashion & Saree Emporium',
+          'Lucknow, Uttar Pradesh',
+          'After launching our custom e-commerce store with seamless UPI and Razorpay checkout, our online orders doubled within months. Mohit and Dhani Ram provided exceptional technical support.',
+          5
+        ),
+        (
+          'Amit Yadav',
+          'Managing Director',
+          'Yadav Builders & Developers',
+          'Agra, Uttar Pradesh',
+          'Their custom CRM and billing portal eliminated all manual spreadsheet work. We track leads, generate GST invoices, and manage our sales pipeline straight from our mobile phones.',
+          5
+        );
+      `);
+    } else {
+      // Upgrade previously seeded Devanagari sample reviews to crisp English if present
+      try {
+        await db.execute(`UPDATE testimonials SET author = 'Rajesh Verma', company = 'Verma Coaching Classes', city = 'Etawah, Uttar Pradesh', quote = 'Zenith Web Works built our coaching institute website and student admission portal in just 5 days. We now receive consistent student inquiries and direct phone calls from Google every day.' WHERE author LIKE '%Rajesh Verma%'`);
+        await db.execute(`UPDATE testimonials SET author = 'Dr. Priya Mishra', role = 'Founder & Chief Physician', company = 'Arogya Health Clinic', city = 'Kanpur, Uttar Pradesh', quote = 'Our clinic website and online appointment booking system are ultra-fast and easy for patients to use. Patients find us directly on Google Maps and book visits via call and WhatsApp.' WHERE author LIKE '%Priya Mishra%'`);
+        await db.execute(`UPDATE testimonials SET author = 'Vikas Gupta', role = 'Founder', company = 'Gupta Fashion & Saree Emporium', city = 'Lucknow, Uttar Pradesh', quote = 'After launching our custom e-commerce store with seamless UPI and Razorpay checkout, our online orders doubled within months. Mohit and Dhani Ram provided exceptional technical support.' WHERE author LIKE '%Vikas Gupta%'`);
+        await db.execute(`UPDATE testimonials SET author = 'Amit Yadav', company = 'Yadav Builders & Developers', city = 'Agra, Uttar Pradesh', quote = 'Their custom CRM and billing portal eliminated all manual spreadsheet work. We track leads, generate GST invoices, and manage our sales pipeline straight from our mobile phones.' WHERE author LIKE '%Amit Yadav%'`);
+      } catch {}
+    }
 
     // Table: Blogs / Insights
     await db.query(`
@@ -206,12 +281,14 @@ export async function initializeDatabase(): Promise<boolean> {
         date VARCHAR(100) DEFAULT 'October 2026',
         readTime VARCHAR(50) DEFAULT '5 min read',
         image VARCHAR(255) DEFAULT '/services/web-dev.jpg',
+        videoUrl VARCHAR(500) DEFAULT NULL,
         summary TEXT NOT NULL,
         content LONGTEXT,
         tags JSON,
         createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     `);
+    try { await db.query(`ALTER TABLE blogs ADD COLUMN videoUrl VARCHAR(500) DEFAULT NULL;`); } catch {}
 
     // Seed default blogs if empty
     const [blogRows] = await db.query('SELECT id FROM blogs LIMIT 1');

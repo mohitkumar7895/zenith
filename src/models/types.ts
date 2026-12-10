@@ -18,6 +18,22 @@ export interface ProjectCaseStudy {
   tags: string[];
   imageUrl?: string;
   category?: string;
+  videoUrl?: string;
+  liveUrl?: string;
+  clientName?: string;
+}
+
+export interface TestimonialItem {
+  id?: number;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  city?: string;
+  rating?: number;
+  videoUrl?: string;
+  avatarUrl?: string;
+  projectUrl?: string;
 }
 
 export interface ContactLead {
