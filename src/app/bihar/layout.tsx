@@ -4,9 +4,9 @@ import React from 'react';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
 
 export const metadata: Metadata = {
-  title: 'Best Website & Mobile App Development Company in Bihar | Zenith Web Works',
+  title: 'Website & Mobile App Development Company in Bihar',
   description:
-    'Top software agency in Bihar. Next.js websites, Flutter Android mobile apps, Coaching ERP, Hospital CRM & SEO. ₹4,999 onwards. 100% code ownership. Serving all 38 districts of Bihar. Call +91 7895094129 / +91 9193648939.',
+    'Top software agency in Bihar. Next.js websites, Flutter Android mobile apps, Coaching ERP, Hospital CRM & local SEO. Fast 3-7 day delivery and 100% code ownership across all 38 districts of Bihar. Call +91 7895094129.',
   keywords: [
     'Website Development Company in Bihar',
     'Best App Development Company in Bihar',
@@ -17,20 +17,19 @@ export const metadata: Metadata = {
     'E-commerce Website Designer Bihar',
     'Custom CRM Developer Bihar',
     'SEO Agency in Bihar',
-    'Website Banwane Ki Company Bihar',
     'Zenith Web Works Bihar',
     'Muzaffarpur Website Designer',
     'Gaya App Developer',
-    'Darbhanga Makhana Export Website',
+    'Darbhanga Website Developer',
     'Bhagalpur Silk E-Commerce',
   ],
   alternates: {
     canonical: `${siteUrl}/bihar`,
   },
   openGraph: {
-    title: 'Best Website & Mobile App Development Company in Bihar | Zenith',
+    title: 'Website & Mobile App Development Company in Bihar | Zenith Web Works',
     description:
-      'Empowering businesses across all 38 districts of Bihar with fast Next.js websites, mobile apps, and customer-generating SEO. Starting ₹4,999.',
+      'Empowering businesses across all 38 districts of Bihar with fast Next.js websites, mobile apps, and customer-generating SEO.',
     url: `${siteUrl}/bihar`,
     siteName: 'Zenith Web Works',
     locale: 'en_IN',
@@ -46,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best Website & App Development Company in Bihar | Zenith',
+    title: 'Website & App Development Company in Bihar | Zenith Web Works',
     description:
-      'High-performance Next.js websites & mobile apps for Bihar businesses. Starting ₹4,999. Call +91 7895094129.',
+      'High-performance Next.js websites & mobile apps for Bihar businesses. Call +91 7895094129 for a free consultation.',
     images: [`${siteUrl}/icon.png`],
   },
   robots: {

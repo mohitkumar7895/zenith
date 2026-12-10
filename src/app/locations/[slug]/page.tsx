@@ -118,8 +118,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
-  const pageTitle = `Best Website & App Development Company in ${district.name}, ${district.state} | Zenith`;
-  const pageDesc = `Top software agency in ${district.name}, ${district.state}. Custom Next.js websites, mobile apps, CRM, ERP & SEO. Fast 3-7 days delivery, 100% code ownership. Call +91 7895094129 / +91 9193648939.`;
+  const pageTitle = `Website & App Development in ${district.name}, ${district.state}`;
+  const pageDesc = `Top software agency in ${district.name}, ${district.state}. Custom Next.js websites, Android mobile apps, CRM & local SEO with fast 3-7 day delivery. Call +91 7895094129.`;
 
   const localizedKeywords = [
     `Website Development Company in ${district.name}`,
@@ -131,9 +131,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     `E-commerce Website Designer ${district.name}`,
     `Best IT Solutions Agency in ${district.name} ${district.state}`,
     `Zenith Web Works ${district.name}`,
-    `Website banwane ke liye sampark karein ${district.name}`,
-    `Call 7895094129`,
-    `Call 9193648939`,
   ];
 
   return {

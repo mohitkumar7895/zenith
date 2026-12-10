@@ -51,8 +51,8 @@ export async function generateMetadata({
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
   const imageUrl = SERVICE_IMAGES[slug] || '/icon.png';
-  const pageTitle = `${service.title} Services | Call +91 7895094129 | Zenith Web Works`;
-  const pageDesc = `${service.shortDescription} Fast 3-7 days delivery & 100% code ownership. Call or WhatsApp +91 7895094129 / +91 9193648939 for instant free quote!`;
+  const pageTitle = `${service.title} Services in India`;
+  const pageDesc = `${service.shortDescription} Fast 3-7 days delivery & 100% code ownership. Call or WhatsApp +91 7895094129 for an instant free quote.`;
 
   return {
     title: pageTitle,
@@ -61,9 +61,6 @@ export async function generateMetadata({
       service.title,
       `Hire ${service.title} Experts`,
       `${service.title} Agency India`,
-      `${service.title} Contact Number`,
-      'Call 7895094129',
-      'Call 9193648939',
       ...service.technologies,
       'Outsource IT Services India',
       'Best Software Engineering Agency',
@@ -122,7 +119,7 @@ export default async function ServiceDetailPage({
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
       telephone: '+917895094129',
-      priceRange: '₹4,999 - ₹49,999',
+      priceRange: '₹₹',
       aggregateRating: {
         '@type': 'AggregateRating',
         ratingValue: '4.9',
@@ -172,8 +169,8 @@ export default async function ServiceDetailPage({
 
   const serviceFaqs = [
     {
-      q: `What is the cost of ${service.title} at Zenith Web Works?`,
-      a: `${service.title} packages start from ₹4,999 for foundational solutions to ₹14,999 – ₹35,000+ for enterprise requirements. Every project includes 100% source code ownership, free 1-year hosting/domain setup, and direct founder phone support (+91 7895094129).`,
+      q: `How is ${service.title} scoped and priced at Zenith Web Works?`,
+      a: `Every ${service.title} project is custom-scoped to your business requirements, whether you need a streamlined startup launch or an enterprise-grade system. Every project includes 100% source code ownership, free 1-year hosting/domain setup, and direct founder phone support (+91 7895094129).`,
     },
     {
       q: `How long does it take to deliver ${service.title}?`,

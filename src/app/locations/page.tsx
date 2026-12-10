@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import LocationsDirectoryClient from './LocationsDirectoryClient';
 
 export const metadata: Metadata = {
-  title: 'All India 28 States & 317+ Districts Locations Directory | Web Development, Apps & Local SEO Services',
+  title: 'Website & App Development Locations Across India (317+ Cities)',
   description:
     'Explore Zenith Web Works commercial hubs across 317+ districts in all 28 Indian States. Custom software, mobile apps & high-ranking local SEO. Call +91 7895094129 / +91 9193648939.',
   keywords: [

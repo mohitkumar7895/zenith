@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
 
 export const metadata: Metadata = {
-  title: 'Offshore Software Development & Hire Dedicated Developers | USA, UK, Canada, Australia | Zenith Web Works',
+  title: 'Offshore Software Development & Hire Dedicated Developers',
   description:
     'Award-winning offshore software development company. Hire dedicated Next.js, React, Node.js & Flutter developers from $18/hr. Overlapping US/UK/AU time zones, fluent English, 100% IP ownership. Call/WhatsApp +91 7895094129.',
   keywords: [

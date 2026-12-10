@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import HomeLeadCapture from '@/components/HomeLeadCapture';
 import ServicesSection from '@/components/ServicesSection';
@@ -8,6 +9,13 @@ import ProcessSection from '@/components/ProcessSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import HomeFaqSection from '@/components/HomeFaqSection';
 import BrandsSection from '@/components/BrandsSection';
+import SeoHubSection from '@/components/SeoHubSection';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 export default function Home() {
   return (
@@ -22,6 +30,7 @@ export default function Home() {
       <TestimonialsSection />
       <HomeFaqSection />
       <BrandsSection />
+      <SeoHubSection />
     </div>
   );
 }

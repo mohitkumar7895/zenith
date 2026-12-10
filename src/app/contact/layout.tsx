@@ -3,15 +3,12 @@ import type { Metadata } from 'next';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Call +91 7895094129 / +91 9193648939 | Zenith Web Works',
+  title: 'Contact Founders & Free Consultation',
   description:
     'Call or WhatsApp our co-founders directly on +91 7895094129 / +91 9193648939. Get instant website & mobile app estimates, roadmap, and free technical consultation in minutes.',
   keywords: [
     'Contact Zenith Web Works',
-    'Call 7895094129',
-    'Call 9193648939',
     'Website Development Helpline',
-    'Website Banwane Ka Number',
     'Hire Dedicated Developers India',
     'Get Website Project Quote',
     'Zenith Web Works Phone Number',
@@ -21,7 +18,7 @@ export const metadata: Metadata = {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact Zenith Web Works | Direct Founder Helpline +91 7895094129',
+    title: 'Contact Zenith Web Works | Direct Founder Helpline',
     description:
       'Speak directly with technical founders Dhani Ram Singh & Mohit Kumar. Receive a free quote and architecture roadmap.',
     url: '/contact',
@@ -40,7 +37,7 @@ const contactPageSchema = {
     image: `${siteUrl}/icon.png`,
     telephone: '+917895094129',
     email: 'infozenithwebworks@gmail.com',
-    priceRange: '₹4,999 - ₹49,999',
+    priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Bidhuna Road, Bharthana',

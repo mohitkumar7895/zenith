@@ -97,12 +97,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic Service Keyword Landing Pages
+  // Dynamic Service Keyword Landing Pages (High Commercial Priority)
   const servicePages: MetadataRoute.Sitemap = SERVICES_DATA.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
     lastModified,
     changeFrequency: 'weekly',
-    priority: 0.85,
+    priority: 0.95,
   }));
 
   // Dynamic District Landing Pages for all 75 Districts of Uttar Pradesh
@@ -110,7 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/locations/${district.slug}`,
     lastModified,
     changeFrequency: 'weekly',
-    priority: 0.8,
+    priority: district.slug === 'etawah' || district.slug === 'lucknow' || district.slug === 'kanpur-nagar' || district.slug === 'gautam-buddha-nagar' ? 0.85 : 0.7,
   }));
 
   // Dynamic District Landing Pages for all 38 Districts of Bihar
@@ -118,7 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/locations/${district.slug}`,
     lastModified,
     changeFrequency: 'weekly',
-    priority: 0.85,
+    priority: district.slug === 'patna' ? 0.8 : 0.7,
   }));
 
   // Dynamic District Landing Pages for all 76 Districts across 9 other Indian States
@@ -126,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/locations/${district.slug}`,
     lastModified,
     changeFrequency: 'weekly',
-    priority: 0.85,
+    priority: district.slug === 'new-delhi' || district.slug === 'jaipur' || district.slug === 'mumbai' ? 0.8 : 0.7,
   }));
 
   // Dynamic High-Intent Commercial Blog Guides (Cost, Features, Tech)
@@ -134,7 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/blogs/${article.slug}`,
     lastModified,
     changeFrequency: 'weekly',
-    priority: 0.85,
+    priority: 0.9,
   }));
 
   return [

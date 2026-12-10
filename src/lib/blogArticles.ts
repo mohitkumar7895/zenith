@@ -20,7 +20,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'website-banwane-ka-kharcha-guide',
     slug: 'website-banwane-ka-kharcha-guide',
     title: 'Website Banwane Ka Kharcha Kitna Hota Hai? Complete 2026 Price & Timeline Guide',
-    metaTitle: 'Website Banwane Ka Kharcha Kitna Hota Hai? (2026 Price Guide) | Call +91 7895094129',
+    metaTitle: 'Website Banwane Ka Kharcha Kitna Hota Hai? (2026 Cost Guide)',
     metaDescription:
       'Janein business website, e-commerce store ya custom app banwane me kitna kharcha aata hai. Domain, hosting, design aur live deployment ka transparent breakdown. Call Dhani Ram (+91 7895094129).',
     category: 'Client Pricing Guide',
@@ -85,7 +85,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'school-coaching-website-app-guide',
     slug: 'school-coaching-website-app-guide',
     title: 'School & Coaching Institute Ke Liye Website Aur Android Mobile App Kaise Banwaye?',
-    metaTitle: 'School & Coaching Institute Website & App Development Guide | Call +91 7895094129',
+    metaTitle: 'School & Coaching Institute Website & App Development Guide',
     metaDescription:
       'School aur coaching institute ke liye admission portal, fee collection software aur Android app banwaye. 3-7 din me live deployment. Call Dhani Ram (+91 7895094129).',
     category: 'Education Solutions',
@@ -133,7 +133,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'ecommerce-online-dukan-store-setup',
     slug: 'ecommerce-online-dukan-store-setup',
     title: 'Apni Dukan Ko Online Kaise Le Jayein: E-Commerce Store & UPI Payment Gateway Setup',
-    metaTitle: 'Apni Dukan Ko Online Store Kaise Banayein (Zero Commission) | Call +91 7895094129',
+    metaTitle: 'Online Store & E-Commerce Website Setup Guide (Zero Commission)',
     metaDescription:
       'Retail stores aur wholesalers ke liye online shopping store, PhonePe/Paytm UPI payment aur order management system. Amazon ko 30% commission dena band karein. Call +91 7895094129.',
     category: 'Retail & E-Commerce',
@@ -178,7 +178,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'doctor-clinic-hospital-website-booking',
     slug: 'doctor-clinic-hospital-website-booking',
     title: 'Doctor, Clinic Aur Hospital Ke Liye Online Appointment Booking Website Ke Fayde',
-    metaTitle: 'Doctor & Hospital Website Design with Online Appointment | Call +91 7895094129',
+    metaTitle: 'Doctor, Clinic & Hospital Website with Online Booking Guide',
     metaDescription:
       'Doctors, clinics aur hospitals ke liye online appointment scheduling, OPD timings aur Google Maps location setup. Mareezon ko seedha call aur WhatsApp booking ki suvidha.',
     category: 'Healthcare Solutions',
@@ -218,7 +218,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'local-business-google-ranking-near-me',
     slug: 'local-business-google-ranking-near-me',
     title: 'Local Business Ko Google Maps Aur Search Par #1 Kaise Rank Karein (Near Me SEO)',
-    metaTitle: 'Google Maps Par Business #1 Kaise Rank Karein (Local SEO Guide) | Call +91 7895094129',
+    metaTitle: 'How to Rank #1 on Google Maps & Local Search (Local SEO Guide)',
     metaDescription:
       'Local business ko Google Maps 3-Pack aur "Near Me" searches me sabse upar laane ka proven formula. Reviews, citations aur local schema setup. Call +91 7895094129.',
     category: 'Local SEO & Growth',
@@ -257,7 +257,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'custom-crm-billing-software-development',
     slug: 'custom-crm-billing-software-development',
     title: 'Custom Billing & CRM Software: Excel Sheets Ke Jhanjhat Se Chutkara Payein',
-    metaTitle: 'Custom Billing & CRM Software Development for Business | Call +91 7895094129',
+    metaTitle: 'Custom Billing & CRM Software Development for Businesses',
     metaDescription:
       'Apne business ke liye custom billing portal, GST invoice software aur customer CRM banwayein. Excel sheet ki galtiyon se chutkara payein. Call Dhani Ram (+91 7895094129).',
     category: 'Business Automation',
