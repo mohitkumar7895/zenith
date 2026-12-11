@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | Zenith Web Works',
   },
   description:
-    'Custom Next.js websites, Android mobile apps, e-commerce stores & business CRMs delivered in 3-7 days with free 1-year hosting and 100% code ownership. Call +91 7895094129.',
+    'Custom Next.js websites, Android mobile apps, e-commerce stores & business CRMs delivered in 3-7 days with free 1-year hosting and 100% code ownership. Call +91 9193648939.',
   keywords: [
     'Zenith Web Works',
     'Website Development Company in India',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     siteName: 'Zenith Web Works',
     title: 'Zenith Web Works | Website & App Development Company India',
     description:
-      'High-speed custom websites, Android applications, and bespoke software systems. Fast 3-7 days delivery with 100% code ownership. Call +91 7895094129 for instant quotation.',
+      'High-speed custom websites, Android applications, and bespoke software systems. Fast 3-7 days delivery with 100% code ownership. Call +91 9193648939 for instant quotation.',
     images: [
       {
         url: '/icon.png',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Zenith Web Works | Website & App Development Company India',
     description:
-      'High-speed websites & Android apps delivered in 3-7 days with 100% code ownership. Call +91 7895094129.',
+      'High-speed websites & Android apps delivered in 3-7 days with 100% code ownership. Call +91 9193648939.',
     images: ['/icon.png'],
   },
   robots: {
@@ -116,11 +116,11 @@ const jsonLdSchema = {
       description:
         'Award-winning IT and software engineering agency delivering custom websites, Android apps, custom CRMs, UI/UX design, and cloud hosting worldwide.',
       email: 'infozenithwebworks@gmail.com',
-      telephone: '+917895094129',
+      telephone: '+919193648939',
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          telephone: '+917895094129',
+          telephone: '+919193648939',
           contactType: 'customer service',
           areaServed: 'IN',
           availableLanguage: ['Hindi', 'English'],
@@ -144,13 +144,13 @@ const jsonLdSchema = {
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
       image: `${siteUrl}/hero-bg.jpg`,
-      telephone: '+917895094129',
+      telephone: '+919193648939',
       hasMap: 'https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah',
       sameAs: [
         'https://maps.google.com/?q=Zenith+Web+Works+Bharthana+Etawah',
       ],
       description:
-        'Custom web development, mobile app development, CRM solutions, and digital marketing company with fast 3-7 day delivery and 100% source code ownership. Call +91 7895094129.',
+        'Custom web development, mobile app development, CRM solutions, and digital marketing company with fast 3-7 day delivery and 100% source code ownership. Call +91 9193648939.',
       priceRange: '₹₹',
       currenciesAccepted: 'INR, USD, EUR, GBP',
       paymentAccepted: 'UPI, Net Banking, Credit Card, Wire Transfer',

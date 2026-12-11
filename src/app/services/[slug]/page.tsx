@@ -52,7 +52,7 @@ export async function generateMetadata({
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
   const imageUrl = SERVICE_IMAGES[slug] || '/icon.png';
   const pageTitle = `${service.title} Services in India`;
-  const pageDesc = `${service.shortDescription} Fast 3-7 days delivery & 100% code ownership. Call or WhatsApp +91 7895094129 for an instant free quote.`;
+  const pageDesc = `${service.shortDescription} Fast 3-7 days delivery & 100% code ownership. Call or WhatsApp +91 9193648939 for an instant free quote.`;
 
   return {
     title: pageTitle,
@@ -118,7 +118,7 @@ export default async function ServiceDetailPage({
       name: 'Zenith Web Works',
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
-      telephone: '+917895094129',
+      telephone: '+919193648939',
       priceRange: '₹₹',
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -170,7 +170,7 @@ export default async function ServiceDetailPage({
   const serviceFaqs = [
     {
       q: `How is ${service.title} scoped and priced at Zenith Web Works?`,
-      a: `Every ${service.title} project is custom-scoped to your business requirements, whether you need a streamlined startup launch or an enterprise-grade system. Every project includes 100% source code ownership, free 1-year hosting/domain setup, and direct founder phone support (+91 7895094129).`,
+      a: `Every ${service.title} project is custom-scoped to your business requirements, whether you need a streamlined startup launch or an enterprise-grade system. Every project includes 100% source code ownership, free 1-year hosting/domain setup, and direct founder phone support (+91 9193648939).`,
     },
     {
       q: `How long does it take to deliver ${service.title}?`,
@@ -178,7 +178,7 @@ export default async function ServiceDetailPage({
     },
     {
       q: `How can I discuss my project requirements right now?`,
-      a: `You can directly call our co-founders at +91 7895094129 or +91 9193648939, or message us on WhatsApp for an instant technical consultation and free quotation.`,
+      a: `You can directly call our co-founders at +91 9193648939 or +91 9193648939, or message us on WhatsApp for an instant technical consultation and free quotation.`,
     },
   ];
 
@@ -280,14 +280,14 @@ export default async function ServiceDetailPage({
               {/* CTA Group */}
               <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <a
-                  href="tel:+917895094129"
+                  href="tel:+919193648939"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 transition-all"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call Now: +91 7895094129</span>
+                  <span>Call Now: +91 9193648939</span>
                 </a>
                 <a
-                  href="https://wa.me/917895094129?text=Hello%20Zenith%20Team,%20I%20am%20interested%20in%20your%20services"
+                  href="https://wa.me/919193648939?text=Hello%20Zenith%20Team,%20I%20am%20interested%20in%20your%20services"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm shadow-md transition-all"
@@ -445,7 +445,7 @@ export default async function ServiceDetailPage({
               {service.title} FAQs
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Common questions answered. Call +91 7895094129 for personalized technical advice.
+              Common questions answered. Call +91 9193648939 for personalized technical advice.
             </p>
           </div>
           <div className="space-y-3">
@@ -475,14 +475,14 @@ export default async function ServiceDetailPage({
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
-                href="tel:+917895094129"
+                href="tel:+919193648939"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 text-white font-extrabold hover:bg-slate-900 transition-all text-sm shadow-xl"
               >
                 <Phone className="w-4 h-4 text-amber-400" />
-                <span>Call Founder: +91 7895094129</span>
+                <span>Call Founder: +91 9193648939</span>
               </a>
               <a
-                href="https://wa.me/917895094129?text=Namaste%20Zenith%20team,%20mujhe%20is%20service%20ke%20bare%20me%20baat%20karni%20hai."
+                href="https://wa.me/919193648939?text=Namaste%20Zenith%20team,%20mujhe%20is%20service%20ke%20bare%20me%20baat%20karni%20hai."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] text-white font-bold hover:bg-[#20ba59] transition-all text-sm shadow-xl"

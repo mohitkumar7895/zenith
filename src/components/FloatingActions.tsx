@@ -8,7 +8,7 @@ const PHONE_1_DISPLAY = '+91 9193648939';
 const PHONE_2 = '+919193648939';
 const PHONE_2_DISPLAY = '+91 9193648939';
 
-const WHATSAPP_NUMBER = '917895094129';
+const WHATSAPP_NUMBER = '919193648939';
 const WHATSAPP_MESSAGE = encodeURIComponent(
   'Hello Zenith Web Works! I would like to discuss a project with your team.'
 );
@@ -65,11 +65,11 @@ export default function FloatingActions() {
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800 px-2 py-2 flex items-center justify-between gap-1.5 shadow-2xl">
         <a
           href={`tel:${PHONE_1}`}
-          aria-label="Call Dhani Ram: 7895094129"
+          aria-label="Call Dhani Ram: 9193648939"
           className="flex-1 py-2 px-1 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center justify-center gap-1 shadow-md"
         >
           <Phone className="w-3.5 h-3.5 shrink-0 animate-bounce" />
-          <span>Call: 7895094129</span>
+          <span>Call: 9193648939</span>
         </a>
 
         <a
@@ -217,7 +217,7 @@ export default function FloatingActions() {
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition-all shadow-md active:scale-95"
         >
           <Phone className="w-3.5 h-3.5 animate-bounce" />
-          <span>Call: 7895094129</span>
+          <span>Call: 9193648939</span>
         </a>
         <a
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}

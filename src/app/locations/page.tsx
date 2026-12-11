@@ -5,7 +5,7 @@ import LocationsDirectoryClient from './LocationsDirectoryClient';
 export const metadata: Metadata = {
   title: 'Website & App Development Locations Across India (317+ Cities)',
   description:
-    'Explore Zenith Web Works commercial hubs across 317+ districts in all 28 Indian States. Custom software, mobile apps & high-ranking local SEO. Call +91 7895094129 / +91 9193648939.',
+    'Explore Zenith Web Works commercial hubs across 317+ districts in all 28 Indian States. Custom software, mobile apps & high-ranking local SEO. Call +91 9193648939 / +91 9193648939.',
   keywords: [
     'Web development services India',
     'Local SEO services all districts',

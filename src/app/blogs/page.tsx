@@ -29,8 +29,8 @@ const DEFAULT_ARTICLES: Article[] = [
     date: 'November 2026',
     readTime: '4 min read',
     image: '/services/web-dev.jpg',
-    summary: 'Small business, shopkeeper, school, doctor ya startup ke liye website banwane me kitna kharcha aata hai? Hosting, domain, SSL aur development ka transparent breakdown. Call Dhani Ram (+91 7895094129) for free quote.',
-    tags: ['Website Price Guide', 'Low Cost Website', 'Small Business', 'Call 7895094129'],
+    summary: 'Small business, shopkeeper, school, doctor ya startup ke liye website banwane me kitna kharcha aata hai? Hosting, domain, SSL aur development ka transparent breakdown. Call Dhani Ram (+91 9193648939) for free quote.',
+    tags: ['Website Price Guide', 'Low Cost Website', 'Small Business', 'Call 9193648939'],
   },
   {
     id: 'school-coaching-website-app-guide',

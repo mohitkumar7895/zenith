@@ -102,14 +102,14 @@ export default function HomeFaqSection() {
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="tel:+917895094129"
+              href="tel:+919193648939"
               className="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>+91 9193648939</span>
             </a>
             <a
-              href="https://wa.me/917895094129?text=Namaste%20Zenith%20team,%20mujhe%20ek%20sawal%20puchhna%20hai."
+              href="https://wa.me/919193648939?text=Namaste%20Zenith%20team,%20mujhe%20ek%20sawal%20puchhna%20hai."
               target="_blank"
               rel="noopener noreferrer"
               className="py-2 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs flex items-center gap-1.5 shadow-md"

@@ -54,16 +54,16 @@ export default function HeroSection() {
                 <div className="mt-5 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 w-full sm:w-auto">
                   {/* 1. Direct Phone Call Button */}
                   <a
-                    href="tel:+917895094129"
+                    href="tel:+919193648939"
                     className="px-6 py-3.5 sm:py-4 rounded-xl text-xs xs:text-sm sm:text-base font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 transition-all duration-300 shadow-xl shadow-emerald-600/40 hover:shadow-emerald-600/60 active:scale-95 flex items-center justify-center gap-2 group/call"
                   >
                     <Phone className="w-4 h-4 sm:w-5 sm:h-5 group-hover/call:rotate-12 transition-transform" />
-                    <span>Call Now: +91 7895094129</span>
+                    <span>Call Now: +91 9193648939</span>
                   </a>
 
                   {/* 2. Direct WhatsApp Button */}
                   <a
-                    href="https://wa.me/917895094129?text=Namaste%20Zenith%20team,%20mujhe%20website%20ya%20app%20ke%20liye%20baat%20karni%20hai."
+                    href="https://wa.me/919193648939?text=Namaste%20Zenith%20team,%20mujhe%20website%20ya%20app%20ke%20liye%20baat%20karni%20hai."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-6 py-3.5 sm:py-4 rounded-xl text-xs xs:text-sm sm:text-base font-bold text-white bg-[#25D366] hover:bg-[#20ba59] transition-all duration-300 shadow-xl shadow-emerald-500/30 active:scale-95 flex items-center justify-center gap-2"

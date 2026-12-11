@@ -113,11 +113,7 @@ export const CASE_STUDIES_DATA: ProjectCaseStudy[] = [
     summary: 'Rebuilt real-time transaction processing portal and customer account dashboard using Next.js 16, MySQL clustering, and distributed caching, scaling to 15,000 tx/sec with sub-second execution.',
     imageUrl: '/services/crm.jpg',
     category: 'Web Platforms',
-    impactMetrics: [
-      { label: 'Query Latency', value: '<12ms' },
-      { label: 'Throughput', value: '4.5x Boost' },
-      { label: 'Uptime', value: '99.999%' },
-    ],
+    impactMetrics: [],
     tags: ['Next.js 16', 'MySQL Clustering', 'AWS', 'Redis'],
   },
   {
@@ -127,11 +123,7 @@ export const CASE_STUDIES_DATA: ProjectCaseStudy[] = [
     summary: 'Engineered native Android doctor-patient application and doctor portal with real-time video consultation WebSockets, instant prescription PDF generation, and automated calendar sync.',
     imageUrl: '/services/android-app.jpg',
     category: 'Android Apps',
-    impactMetrics: [
-      { label: 'Consultations', value: '250K+' },
-      { label: 'Crash-Free', value: '99.9%' },
-      { label: 'User CSAT', value: '4.9 ★' },
-    ],
+    impactMetrics: [],
     tags: ['Kotlin', 'Jetpack Compose', 'WebSockets', 'MySQL'],
   },
   {
@@ -141,11 +133,7 @@ export const CASE_STUDIES_DATA: ProjectCaseStudy[] = [
     summary: 'Built headless e-commerce storefront with instantaneous faceted search, one-click WhatsApp checkout, payment gateway integration, and automated inventory sync with central ERP.',
     imageUrl: '/services/web-dev.jpg',
     category: 'E-Commerce',
-    impactMetrics: [
-      { label: 'Page Speed', value: '0.7s' },
-      { label: 'Sales Lift', value: '+38%' },
-      { label: 'Peak Concurrency', value: '25K Users' },
-    ],
+    impactMetrics: [],
     tags: ['Next.js', 'Tailwind CSS', 'Razorpay', 'Cloudflare'],
   },
   {
@@ -155,11 +143,7 @@ export const CASE_STUDIES_DATA: ProjectCaseStudy[] = [
     summary: 'Real-time GPS delivery driver tracking app and warehouse dispatch portal handling route optimization, fuel reduction telemetry, and instant proof-of-delivery barcode scanning.',
     imageUrl: '/services/hosting.jpg',
     category: 'Android Apps',
-    impactMetrics: [
-      { label: 'Dispatch Speed', value: '5.2x Faster' },
-      { label: 'Fuel Saved', value: '18% MoM' },
-      { label: 'Uptime', value: '99.99%' },
-    ],
+    impactMetrics: [],
     tags: ['Flutter', 'Android Native', 'Node.js', 'Google Maps API'],
   },
   {
@@ -169,11 +153,7 @@ export const CASE_STUDIES_DATA: ProjectCaseStudy[] = [
     summary: 'Custom operational management platform replacing spreadsheets with unified client onboarding, automated GST invoice workflows, role-based access control, and sales pipelines.',
     imageUrl: '/services/seo.jpg',
     category: 'Web Platforms',
-    impactMetrics: [
-      { label: 'Admin Hours Saved', value: '40 hrs/wk' },
-      { label: 'Invoicing Speed', value: 'Instant' },
-      { label: 'Data Accuracy', value: '100%' },
-    ],
+    impactMetrics: [],
     tags: ['React 19', 'FastAPI', 'MySQL 8.0', 'Docker'],
   },
   {
@@ -183,11 +163,7 @@ export const CASE_STUDIES_DATA: ProjectCaseStudy[] = [
     summary: 'Engineered high-converting landing pages and targeted Meta & Google ad funnels for a premier lifestyle brand, generating over 12,000 qualified inbound customer leads in 90 days.',
     imageUrl: '/services/paid-ads.jpg',
     category: 'Performance Growth',
-    impactMetrics: [
-      { label: 'Inbound Leads', value: '12,000+' },
-      { label: 'CPL Reduction', value: '-44%' },
-      { label: 'Ad ROI', value: '6.4x ROAS' },
-    ],
+    impactMetrics: [],
     tags: ['Google Ads', 'Meta Ads', 'Conversion UX', 'Next.js'],
   },
 ];

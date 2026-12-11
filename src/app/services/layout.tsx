@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Custom Website, Android App & SEO Services',
   description:
-    'Full-cycle IT and software development services: custom Next.js websites, Android mobile apps, enterprise CRMs, UI/UX design, and technical SEO with fast 3-7 day delivery. Call +91 7895094129.',
+    'Full-cycle IT and software development services: custom Next.js websites, Android mobile apps, enterprise CRMs, UI/UX design, and technical SEO with fast 3-7 day delivery. Call +91 9193648939.',
   keywords: [
     'Custom Website Development',
     'Android App Development Services',

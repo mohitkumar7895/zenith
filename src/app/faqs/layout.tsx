@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Website & App Development FAQs',
   description:
-    'Clear answers on custom website estimates, 3-7 day delivery, 100% code ownership, local SEO, and Android app launches. Speak with founders directly on +91 7895094129.',
+    'Clear answers on custom website estimates, 3-7 day delivery, 100% code ownership, local SEO, and Android app launches. Speak with founders directly on +91 9193648939.',
   keywords: [
     'Web Development FAQs',
     'Website Development Cost India',
@@ -33,7 +33,7 @@ const faqSchema = {
       name: 'How are website and app development estimates decided at Zenith Web Works?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every project is custom-scoped based on your features—responsive business websites, e-commerce online stores with UPI payment gateways, or custom CRMs and Android apps. Call +91 7895094129 for a free custom quote.',
+        text: 'Every project is custom-scoped based on your features—responsive business websites, e-commerce online stores with UPI payment gateways, or custom CRMs and Android apps. Call +91 9193648939 for a free custom quote.',
       },
     },
     {

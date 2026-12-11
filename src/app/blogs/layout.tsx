@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Website & App Development Guides | Pricing & SEO Insights',
   description:
-    'Read actionable guides on website development cost in India, school & coaching management apps, online store setup, and local SEO ranking. Call Founder Dhani Ram Singh at +91 7895094129.',
+    'Read actionable guides on website development cost in India, school & coaching management apps, online store setup, and local SEO ranking. Call Founder Dhani Ram Singh at +91 9193648939.',
   keywords: [
     'Website Banwane Ka Kharcha',
     'Website Kaise Banwaye',

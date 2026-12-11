@@ -79,7 +79,7 @@ export default function ContactPage() {
 
       if (success) {
         setIsSubmitted(true);
-        // Direct WhatsApp alert to Founder Dhani Ram Singh (+91 7895094129)
+        // Direct WhatsApp alert to Founder Dhani Ram Singh (+91 9193648939)
         const waText = encodeURIComponent(
           `🚀 *New Contact Inquiry - Zenith Web Works*\n\n` +
           `👤 *Name:* ${formData.fullName}\n` +
@@ -91,7 +91,7 @@ export default function ContactPage() {
           `📝 *Scope:* ${formData.projectDetails}\n\n` +
           `Kripya mujhe direct consultation provide karein.`
         );
-        const waUrl = `https://wa.me/917895094129?text=${waText}`;
+        const waUrl = `https://wa.me/919193648939?text=${waText}`;
         try {
           window.open(waUrl, '_blank');
         } catch (_) {}
@@ -174,10 +174,10 @@ export default function ContactPage() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Phone & WhatsApp</h3>
                   <div className="flex flex-col gap-0.5 mt-0.5">
                     <a
-                      href="tel:+917895094129"
+                      href="tel:+919193648939"
                       className="text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-500 transition-colors"
                     >
-                      +91 7895094129 (Primary)
+                      +91 9193648939 (Primary)
                     </a>
                     <a
                       href="tel:+919193648939"
@@ -241,7 +241,7 @@ export default function ContactPage() {
                     <CheckCircle2 className="w-9 h-9" />
                   </div>
                   <h3 className="text-2xl font-black text-slate-900 dark:text-white">
-                    Inquiry Sent Directly to 7895094129!
+                    Inquiry Sent Directly to 9193648939!
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
                     Thank you, <strong>{formData.fullName}</strong>. Your project requirements have been saved and dispatched directly to Founder Dhani Ram Singh at <strong>+91 9193648939</strong>. Our team will connect with you within minutes.
@@ -249,21 +249,21 @@ export default function ContactPage() {
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
                     <a
-                      href={`https://wa.me/917895094129?text=${encodeURIComponent(
+                      href={`https://wa.me/919193648939?text=${encodeURIComponent(
                         `Namaste Dhani Ram ji,\nMaine contact page par inquiry submit ki hai:\nName: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phoneNumber || 'N/A'}\nService: ${formData.serviceRequired}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold shadow-lg shadow-emerald-500/25 transition-all"
                     >
-                      <span>💬 Chat on WhatsApp: 7895094129</span>
+                      <span>💬 Chat on WhatsApp: 9193648939</span>
                     </a>
                     <a
-                      href="tel:+917895094129"
+                      href="tel:+919193648939"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all"
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>Call Dhani Ram: 7895094129</span>
+                      <span>Call Dhani Ram: 9193648939</span>
                     </a>
                   </div>
 
@@ -452,11 +452,11 @@ export default function ContactPage() {
                 <span>Get Driving Directions</span>
               </a>
               <a
-                href="tel:+917895094129"
+                href="tel:+919193648939"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-xs transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Call Office: 7895094129</span>
+                <span>Call Office: 9193648939</span>
               </a>
             </div>
           </div>

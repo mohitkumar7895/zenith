@@ -50,8 +50,8 @@ import {
 import DistrictInquiryForm from '@/components/DistrictInquiryForm';
 import DistrictFaqAccordion from '@/components/DistrictFaqAccordion';
 
-const PHONE_1 = '+91 7895094129';
-const PHONE_1_CLEAN = '+917895094129';
+const PHONE_1 = '+91 9193648939';
+const PHONE_1_CLEAN = '+919193648939';
 const PHONE_2 = '+91 9193648939';
 const PHONE_2_CLEAN = '+919193648939';
 
@@ -119,7 +119,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
   const pageTitle = `Website & App Development in ${district.name}, ${district.state}`;
-  const pageDesc = `Top software agency in ${district.name}, ${district.state}. Custom Next.js websites, Android mobile apps, CRM & local SEO with fast 3-7 day delivery. Call +91 7895094129.`;
+  const pageDesc = `Top software agency in ${district.name}, ${district.state}. Custom Next.js websites, Android mobile apps, CRM & local SEO with fast 3-7 day delivery. Call +91 9193648939.`;
 
   const localizedKeywords = [
     `Website Development Company in ${district.name}`,
@@ -205,11 +205,11 @@ export default async function DistrictLandingPage({ params }: PageProps) {
   const districtFaqs = [
     {
       q: `What is the cost of website development in ${district.name}, ${district.state}?`,
-      a: `Website development costs in ${district.name} are tailored to your exact business needs with flexible, milestone-based packages. Every website includes 1-year free domain/hosting, SSL security, WhatsApp chat button, and 100% source code ownership. Call +91 7895094129 for an instant quote.`,
+      a: `Website development costs in ${district.name} are tailored to your exact business needs with flexible, milestone-based packages. Every website includes 1-year free domain/hosting, SSL security, WhatsApp chat button, and 100% source code ownership. Call +91 9193648939 for an instant quote.`,
     },
     {
       q: `Can I discuss my project on phone or WhatsApp before making any payment?`,
-      a: `Yes, absolutely! You can speak directly with our co-founders Dhani Ram Singh and Mohit Kumar on +91 7895094129 or +91 9193648939. We explain the complete technical roadmap, share live demos of similar projects in ${district.state}, and give you an exact written estimate with zero hidden fees.`,
+      a: `Yes, absolutely! You can speak directly with our co-founders Dhani Ram Singh and Mohit Kumar on +91 9193648939 or +91 9193648939. We explain the complete technical roadmap, share live demos of similar projects in ${district.state}, and give you an exact written estimate with zero hidden fees.`,
     },
     {
       q: `How long does it take to make a website or mobile app for a ${district.name} business?`,
@@ -430,7 +430,7 @@ export default async function DistrictLandingPage({ params }: PageProps) {
               </a>
 
               <a
-                href={`https://wa.me/917895094129?text=${encodeURIComponent(whatsappMessage)}`}
+                href={`https://wa.me/919193648939?text=${encodeURIComponent(whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-white font-bold text-xs sm:text-sm shadow-md hover:bg-[#20ba59] transition-transform hover:scale-105"
@@ -561,7 +561,7 @@ export default async function DistrictLandingPage({ params }: PageProps) {
 
               <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <a
-                  href={`https://wa.me/917895094129?text=${encodeURIComponent(`Namaste Zenith, mujhe ${district.name} (${district.state}) ke liye Starter Website (₹4,999 - ₹8,999) banwani hai.`)}`}
+                  href={`https://wa.me/919193648939?text=${encodeURIComponent(`Namaste Zenith, mujhe ${district.name} (${district.state}) ke liye Starter Website (₹4,999 - ₹8,999) banwani hai.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
@@ -620,7 +620,7 @@ export default async function DistrictLandingPage({ params }: PageProps) {
 
               <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <a
-                  href={`https://wa.me/917895094129?text=${encodeURIComponent(`Namaste Zenith, mujhe ${district.name} (${district.state}) ke liye Dynamic/E-Commerce portal (₹14,999 - ₹24,999) banwani hai.`)}`}
+                  href={`https://wa.me/919193648939?text=${encodeURIComponent(`Namaste Zenith, mujhe ${district.name} (${district.state}) ke liye Dynamic/E-Commerce portal (₹14,999 - ₹24,999) banwani hai.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition-transform hover:scale-105"
@@ -1023,7 +1023,7 @@ export default async function DistrictLandingPage({ params }: PageProps) {
 
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href={`https://wa.me/917895094129?text=${encodeURIComponent(whatsappMessage)}`}
+              href={`https://wa.me/919193648939?text=${encodeURIComponent(whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm shadow-md transition-transform hover:scale-105 flex items-center gap-1.5"

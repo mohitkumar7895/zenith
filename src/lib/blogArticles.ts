@@ -22,13 +22,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'Website Development Cost 2026: Complete Price & Timeline Guide',
     metaTitle: 'Website Development Cost Guide 2026 | Zenith Web Works',
     metaDescription:
-      'How much does a business website, e-commerce store, or custom app cost? Transparent breakdown of domain, hosting, design, and live deployment. Call Dhani Ram (+91 7895094129) for free quote.',
+      'How much does a business website, e-commerce store, or custom app cost? Transparent breakdown of domain, hosting, design, and live deployment. Call Dhani Ram (+91 9193648939) for free quote.',
     category: 'Pricing Guide',
     date: 'November 2026',
     readTime: '5 min read',
     image: '/services/web-dev.jpg',
     summary:
-      'Small business, shopkeeper, school, doctor, or startup - how much does website development cost? Transparent breakdown of hosting, domain, SSL, and development. Call Dhani Ram (+91 7895094129) for free quote.',
+      'Small business, shopkeeper, school, doctor, or startup - how much does website development cost? Transparent breakdown of hosting, domain, SSL, and development. Call Dhani Ram (+91 9193648939) for free quote.',
     tags: ['Website Price Guide', 'Low Cost Website', 'Small Business', 'Web Development Cost'],
     keywords: [
       'Website development cost India',
@@ -36,7 +36,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Small business website cost',
       'Low cost web design agency',
       'Website development pricing',
-      'Call 7895094129',
+      'Call 9193648939',
       'Zenith Web Works Pricing',
     ],
     faqs: [
@@ -78,7 +78,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       <p>Many people in the market claim to build websites for ₹999 or ₹1,500. They don't provide source code, don't disclose hosting renewal costs, and next year they charge ₹10,000 to ₹15,000. At Zenith Web Works, we provide transparent milestone contracts and 100% code ownership.</p>
 
       <h2>5. Talk Directly to Co-Founders</h2>
-      <p>To get an exact estimate for your project, contact our founders directly: <strong>Dhani Ram Singh (+91 7895094129)</strong> or <strong>Mohit Kumar (+91 9193648939)</strong>.</p>
+      <p>To get an exact estimate for your project, contact our founders directly: <strong>Dhani Ram Singh (+91 9193648939)</strong> or <strong>Mohit Kumar (+91 9193648939)</strong>.</p>
     `,
   },
   {
@@ -87,7 +87,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'School & Coaching Institute Website & Android App Development Guide',
     metaTitle: 'School & Coaching Institute Website & App Development Guide',
     metaDescription:
-      'School and coaching institute admission portal, fee collection software, and Android app development. Live deployment in 3-7 days. Call Dhani Ram (+91 7895094129).',
+      'School and coaching institute admission portal, fee collection software, and Android app development. Live deployment in 3-7 days. Call Dhani Ram (+91 9193648939).',
     category: 'Education Solutions',
     date: 'November 2026',
     readTime: '5 min read',
@@ -101,7 +101,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Fees collection software UP',
       'Student admission portal development',
       'Best school software developer',
-      'Call 7895094129',
+      'Call 9193648939',
     ],
     faqs: [
       {
@@ -135,7 +135,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'Take Your Shop Online: E-Commerce Store & UPI Payment Gateway Setup',
     metaTitle: 'Online Store & E-Commerce Website Setup Guide (Zero Commission)',
     metaDescription:
-      'Retail stores and wholesalers - online shopping store, PhonePe/Paytm UPI payment, and order management system. Stop paying Amazon 30% commission. Call +91 7895094129.',
+      'Retail stores and wholesalers - online shopping store, PhonePe/Paytm UPI payment, and order management system. Stop paying Amazon 30% commission. Call +91 9193648939.',
     category: 'Retail & E-Commerce',
     date: 'October 2026',
     readTime: '6 min read',
@@ -149,7 +149,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Payment gateway setup',
       'Sell products online UP Bihar',
       'Zenith Ecommerce Development',
-      'Call 7895094129',
+      'Call 9193648939',
     ],
     faqs: [
       {
@@ -193,7 +193,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Clinic website design',
       'Hospital portal developer UP',
       'Patient booking system',
-      'Call 7895094129',
+      'Call 9193648939',
     ],
     faqs: [
       {
@@ -220,7 +220,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'How to Rank #1 on Google Maps & Local Search (Local SEO Guide)',
     metaTitle: 'How to Rank #1 on Google Maps & Local Search (Local SEO Guide)',
     metaDescription:
-      'Proven formula to bring local businesses to the top of Google Maps 3-Pack and "Near Me" searches. Reviews, citations, and local schema setup. Call +91 7895094129.',
+      'Proven formula to bring local businesses to the top of Google Maps 3-Pack and "Near Me" searches. Reviews, citations, and local schema setup. Call +91 9193648939.',
     category: 'Local SEO & Growth',
     date: 'September 2026',
     readTime: '5 min read',
@@ -233,7 +233,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Local SEO for small business',
       'Near me searches Google ranking',
       'Google business profile optimization',
-      'Call 7895094129',
+      'Call 9193648939',
     ],
     faqs: [
       {
@@ -259,7 +259,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'Custom Billing & CRM Software Development for Businesses',
     metaTitle: 'Custom Billing & CRM Software Development for Businesses',
     metaDescription:
-      'Custom billing portal, GST invoice software, and customer CRM for your business. Get rid of Excel sheet errors. Call Dhani Ram (+91 7895094129).',
+      'Custom billing portal, GST invoice software, and customer CRM for your business. Get rid of Excel sheet errors. Call Dhani Ram (+91 9193648939).',
     category: 'Business Automation',
     date: 'September 2026',
     readTime: '5 min read',
@@ -272,7 +272,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Billing software development',
       'GST invoice generator software',
       'Business automation UP',
-      'Call 7895094129',
+      'Call 9193648939',
     ],
     faqs: [
       {

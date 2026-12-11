@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Website & App Development Company in Bihar | Zenith Web Works',
     description:
-      'High-performance Next.js websites & mobile apps for Bihar businesses. Call +91 7895094129 for a free consultation.',
+      'High-performance Next.js websites & mobile apps for Bihar businesses. Call +91 9193648939 for a free consultation.',
     images: [`${siteUrl}/icon.png`],
   },
   robots: {
@@ -74,7 +74,7 @@ export default function BiharLayout({
     image: `${siteUrl}/icon.png`,
     '@id': `${siteUrl}/bihar#service`,
     url: `${siteUrl}/bihar`,
-    telephone: '+91 7895094129',
+    telephone: '+91 9193648939',
     priceRange: '₹₹',
     currenciesAccepted: 'INR, USD',
     paymentAccepted: 'UPI, Net Banking, Credit Card',

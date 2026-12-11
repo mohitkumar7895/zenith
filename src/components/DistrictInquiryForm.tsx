@@ -66,7 +66,7 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
 
     if (success) {
       setSubmitted(true);
-      // Direct WhatsApp alert to Founder Dhani Ram Singh (+91 7895094129)
+      // Direct WhatsApp alert to Founder Dhani Ram Singh (+91 9193648939)
       const waText = encodeURIComponent(
         `🚀 *New District Inquiry (${districtName}) - Zenith Web Works*\n\n` +
         `👤 *Name:* ${formData.fullName}\n` +
@@ -101,7 +101,7 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
           <a
-            href={`https://wa.me/917895094129?text=${encodeURIComponent(
+            href={`https://wa.me/919193648939?text=${encodeURIComponent(
               `Namaste Dhani Ram ji,\nMaine ${districtName} page par inquiry submit ki hai:\nName: ${formData.fullName}\nPhone: ${formData.phoneNumber || 'N/A'}\nService: ${formData.serviceRequired}`
             )}`}
             target="_blank"
@@ -109,14 +109,14 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold shadow-md shadow-emerald-500/20"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>Chat on WhatsApp: 7895094129</span>
+            <span>Chat on WhatsApp: 9193648939</span>
           </a>
           <a
-            href="tel:+917895094129"
+            href="tel:+919193648939"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold hover:bg-slate-800 transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Call Founder: +91 7895094129</span>
+            <span>Call Founder: +91 9193648939</span>
           </a>
         </div>
       </div>
@@ -260,7 +260,7 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
         </button>
 
         <a
-          href={`https://wa.me/917895094129?text=${encodeURIComponent(
+          href={`https://wa.me/919193648939?text=${encodeURIComponent(
             `Namaste Zenith team! Mera naam ${formData.fullName || '[Aapka Naam]'} hai. Mujhe ${districtName} ke liye ${formData.serviceRequired} (${formData.budgetRange}) ki jankari chahiye.`
           )}`}
           target="_blank"

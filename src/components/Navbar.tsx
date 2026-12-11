@@ -70,7 +70,7 @@ export default function Navbar() {
               <span>+91 9193648939</span>
             </a>
             <a
-              href="https://wa.me/917895094129?text=Hello%20Zenith%20Team,%20I%20want%20to%20discuss%20website%20or%20app%20development."
+              href="https://wa.me/919193648939?text=Hello%20Zenith%20Team,%20I%20want%20to%20discuss%20website%20or%20app%20development."
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-1 text-[#25D366] hover:text-[#20ba59] pl-1 font-semibold"
@@ -126,15 +126,6 @@ export default function Navbar() {
             >
               <Briefcase className="w-4 h-4 text-amber-500" />
               <span>Portfolio</span>
-            </Link>
-
-            {/* All India Locations Directory */}
-            <Link
-              href="/locations"
-              className="hover:text-amber-500 transition-colors flex items-center gap-1.5"
-            >
-              <MapPin className="w-4 h-4 text-emerald-500" />
-              <span>Locations</span>
             </Link>
 
             {/* Company Dropdown */}
@@ -271,15 +262,6 @@ export default function Navbar() {
             <Briefcase className="w-4 h-4 text-amber-500" />
             <span>Portfolio</span>
           </Link>
-          <Link
-            href="/locations"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 py-2 text-slate-700 hover:text-amber-500 font-semibold"
-          >
-            <MapPin className="w-4 h-4 text-emerald-500" />
-            <span>All India Locations (319+ Districts)</span>
-          </Link>
-
           {/* Company Mobile Links */}
           <div className="pt-2 pb-1 border-y border-slate-200 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Company</span>
