@@ -49,7 +49,7 @@ const faqSchema = {
       name: 'How do we get started or talk to your team directly?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can directly call or WhatsApp our co-founders Dhani Ram Singh at +91 7895094129 or Mohit Kumar at +91 9193648939. We explain the complete roadmap and share live demo links with zero obligation.',
+        text: 'You can directly call or WhatsApp our co-founders Dhani Ram Singh at +91 9193648939 or Mohit Kumar at +91 9193648939. We explain the complete roadmap and share live demo links with zero obligation.',
       },
     },
     {

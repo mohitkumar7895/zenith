@@ -168,10 +168,7 @@ export default function ProjectsSection() {
                           <div key={mIdx} className="flex flex-col items-center justify-center">
                             <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-0.5">
                               <TrendingUp className="w-3 h-3 text-amber-500" />
-                              {metric.value}
-                            </span>
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
-                              {metric.label}
+                              <span className="font-medium">{metric.label}:</span> <span className="text-orange-600 dark:text-orange-400 font-bold">{metric.value}</span>
                             </span>
                           </div>
                         ))}

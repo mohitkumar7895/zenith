@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'About Us | Software & Web Engineering Agency',
   description:
-    'Meet the engineering team behind Zenith Web Works. Over 320+ successful websites, Android apps, and software systems delivered. Speak with founders directly on +91 7895094129.',
+    'Meet the engineering team behind Zenith Web Works. Over 320+ successful websites, Android apps, and software systems delivered. Speak with founders directly on +91 9193648939.',
   keywords: [
     'About Zenith Web Works',
     'IT Software Agency India',

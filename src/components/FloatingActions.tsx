@@ -3,8 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Phone, ArrowUp, ArrowDown, PhoneCall, X, MessageCircle } from 'lucide-react';
 
-const PHONE_1 = '+917895094129';
-const PHONE_1_DISPLAY = '+91 7895094129';
+const PHONE_1 = '+919193648939';
+const PHONE_1_DISPLAY = '+91 9193648939';
 const PHONE_2 = '+919193648939';
 const PHONE_2_DISPLAY = '+91 9193648939';
 

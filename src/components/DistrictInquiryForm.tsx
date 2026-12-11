@@ -78,12 +78,12 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
         `📝 *Scope:* ${formData.projectDetails}\n\n` +
         `Kripya mujhe direct quotation & consultation provide karein.`
       );
-      const waUrl = `https://wa.me/917895094129?text=${waText}`;
+      const waUrl = `https://wa.me/919193648939?text=${waText}`;
       try {
         window.open(waUrl, '_blank');
       } catch (_) {}
     } else {
-      setErrorMessage('Failed to submit inquiry. Please call directly at +91 7895094129 / +91 9193648939.');
+      setErrorMessage('Failed to submit inquiry. Please call directly at +91 9193648939.');
     }
   };
 
@@ -94,10 +94,10 @@ export default function DistrictInquiryForm({ districtName }: DistrictInquiryFor
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-          Inquiry Sent Directly to 7895094129!
+          Inquiry Sent Directly to +91 9193648939!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-          Thank you, <strong className="text-emerald-500">{formData.fullName}</strong>. Your project details for {districtName} have been logged and sent directly to Founder Dhani Ram Singh at <strong>+91 7895094129</strong>.
+          Thank you, <strong className="text-emerald-500">{formData.fullName}</strong>. Your project details for {districtName} have been logged and sent directly to Founder Dhani Ram Singh at <strong>+91 9193648939</strong>.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
           <a

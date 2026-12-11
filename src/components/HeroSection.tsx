@@ -10,7 +10,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden pt-0 sm:pt-3 pb-3 lg:pt-4 lg:pb-4 w-full">
-      <div className="w-full max-w-7xl mx-auto px-0 sm:px-6 lg:px-8">
+      <div className="w-full px-0 sm:px-6 lg:px-8">
         {/* Full Hero Image Banner with Overlay Typography - Full width on mobile, rounded on desktop */}
         <div className="relative w-full rounded-none sm:rounded-3xl overflow-hidden shadow-2xl border-y sm:border border-slate-200/50 dark:border-amber-500/20 group">
           {/* Background Full Image */}

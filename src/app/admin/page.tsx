@@ -18,8 +18,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Sun,
-  Moon,
   ArrowLeft,
   Database,
   TrendingUp,
@@ -92,7 +90,6 @@ interface AdminUser {
 }
 
 export default function AdminPage() {
-  const { theme, toggleTheme } = useApp();
 
   // Authentication State with instant restore on refresh
   const [adminUser, setAdminUser] = useState<AdminUser | null>(() => {
@@ -1016,12 +1013,6 @@ export default function AdminPage() {
               <span>Back to Site</span>
             </Link>
 
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-orange-500 cursor-pointer"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
-            </button>
           </div>
 
           {/* Logo & Headline */}
@@ -1270,19 +1261,7 @@ export default function AdminPage() {
         </div>
 
         {/* Sidebar Footer Controls */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
-          {/* Theme switcher */}
-          <button
-            onClick={toggleTheme}
-            className="w-full px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-[#070e22] border border-slate-200 dark:border-slate-800 flex items-center justify-between text-slate-700 dark:text-slate-300 hover:border-orange-500 transition-colors cursor-pointer"
-          >
-            <span className="flex items-center gap-2">
-              {theme === 'dark' ? <Moon className="w-3.5 h-3.5 text-amber-400" /> : <Sun className="w-3.5 h-3.5 text-amber-500" />}
-              <span>Theme: {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
-            </span>
-            <span className="text-[10px] font-mono text-slate-400">Switch</span>
-          </button>
-
+        <div className="p-4 border-t border-slate-200 space-y-2">
           {/* View Website */}
           <Link
             href="/"

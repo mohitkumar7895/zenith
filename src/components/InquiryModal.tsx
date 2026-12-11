@@ -18,6 +18,7 @@ export default function InquiryModal() {
   const [budgetRange, setBudgetRange] = useState('₹25,000 – ₹50,000');
   const [projectDetails, setProjectDetails] = useState('');
   const [isSubmittedSuccess, setIsSubmittedSuccess] = useState(false);
+  const [phoneError, setPhoneError] = useState('');
 
   const serviceIconMap: Record<string, string> = {
     'Custom Website Development': '🌐',
@@ -52,6 +53,15 @@ export default function InquiryModal() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate phone number - must be exactly 10 digits
+    const phoneDigits = phoneNumber.replace(/\D/g, '');
+    if (phoneDigits.length !== 10) {
+      setPhoneError('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    setPhoneError('');
+
     const success = await submitContactForm({
       fullName,
       email,
@@ -160,7 +170,7 @@ export default function InquiryModal() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Alex Morgan"
+                  placeholder="Enter your full name"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060d1f] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500 placeholder-slate-400 transition-colors"
                 />
               </div>
@@ -203,8 +213,11 @@ export default function InquiryModal() {
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   placeholder="+91 78950 94129"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060d1f] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500 placeholder-slate-400 transition-colors"
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060d1f] border ${phoneError ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'} text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-orange-500 placeholder-slate-400 transition-colors`}
                 />
+                {phoneError && (
+                  <p className="text-xs text-rose-500 dark:text-rose-400 mt-1">{phoneError}</p>
+                )}
               </div>
             </div>
 

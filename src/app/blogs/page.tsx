@@ -114,7 +114,7 @@ export default function BlogsPage() {
       <div className="max-w-6xl mx-auto py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         {/* Featured Article */}
         <div className="mb-16 rounded-3xl overflow-hidden bg-white dark:bg-[#0b152d] border border-slate-200 dark:border-slate-800 shadow-xl grid grid-cols-1 lg:grid-cols-2">
-          <Link href={`/blogs/${articles[0].id}`} className="relative min-h-[300px] lg:min-h-full block group overflow-hidden">
+          <Link href={`/blogs/${articles[0].slug}`} className="relative min-h-[300px] lg:min-h-full block group overflow-hidden">
             <Image
               src={articles[0].image}
               alt={articles[0].title}
@@ -137,7 +137,7 @@ export default function BlogsPage() {
                 <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{articles[0].readTime}</span>
               </div>
 
-              <Link href={`/blogs/${articles[0].id}`}>
+              <Link href={`/blogs/${articles[0].slug}`}>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white hover:text-amber-500 transition-colors">
                   {articles[0].title}
                 </h2>
@@ -158,7 +158,7 @@ export default function BlogsPage() {
 
             <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-4">
               <Link
-                href={`/blogs/${articles[0].id}`}
+                href={`/blogs/${articles[0].slug}`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20 transition-all cursor-pointer"
               >
                 <span>Read Full Guide & Pricing Details</span>
@@ -182,7 +182,7 @@ export default function BlogsPage() {
               className="rounded-2xl overflow-hidden bg-white dark:bg-[#0b152d] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <Link href={`/blogs/${art.id}`} className="relative w-full h-48 block group overflow-hidden">
+                <Link href={`/blogs/${art.slug}`} className="relative w-full h-48 block group overflow-hidden">
                   <Image src={art.image} alt={art.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-amber-400 text-[11px] font-bold">
@@ -197,7 +197,7 @@ export default function BlogsPage() {
                     <span>{art.readTime}</span>
                   </div>
 
-                  <Link href={`/blogs/${art.id}`}>
+                  <Link href={`/blogs/${art.slug}`}>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white hover:text-amber-500 transition-colors leading-snug">
                       {art.title}
                     </h3>

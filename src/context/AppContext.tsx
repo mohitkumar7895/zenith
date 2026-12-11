@@ -9,13 +9,9 @@ interface Notification {
   message: string;
 }
 
-export type AccentTheme = 'amber' | 'indigo' | 'emerald' | 'cyan';
-
 interface AppContextType {
-  theme: 'dark' | 'light';
-  toggleTheme: () => void;
-  accentTheme: AccentTheme;
-  setAccentTheme: (accent: AccentTheme) => void;
+  accentTheme: 'amber' | 'indigo' | 'emerald' | 'cyan';
+  setAccentTheme: (accent: 'amber' | 'indigo' | 'emerald' | 'cyan') => void;
   isModalOpen: boolean;
   selectedService: string;
   isSubmitting: boolean;
@@ -31,59 +27,31 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [accentTheme, _setAccentTheme] = useState<AccentTheme>('amber');
+  const [accentTheme, _setAccentTheme] = useState<'amber' | 'indigo' | 'emerald' | 'cyan'>('amber');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Custom Website Development');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [dbStatus, setDbStatus] = useState<DbStatus | null>(null);
   const [notifications, setNotifications] = useState<Notification[]>([]);
 
-  // Initialize theme and accent palette from storage and sync DOM
+  // Force light theme on HTML
   useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem('zenith_theme') as 'dark' | 'light' | null;
-      const initialTheme = savedTheme || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-      setTheme(initialTheme);
-      if (initialTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-        document.documentElement.setAttribute('data-theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
+    document.documentElement.classList.remove('dark');
+    document.documentElement.setAttribute('data-theme', 'light');
 
-      const savedAccent = localStorage.getItem('zenith_accent') as AccentTheme | null;
-      const validAccents: AccentTheme[] = ['amber', 'indigo', 'emerald', 'cyan'];
-      const initialAccent = savedAccent && validAccents.includes(savedAccent) ? savedAccent : 'amber';
-      _setAccentTheme(initialAccent);
-      document.documentElement.setAttribute('data-accent', initialAccent);
-    } catch (_) {}
+    const savedAccent = localStorage.getItem('zenith_accent') as 'amber' | 'indigo' | 'emerald' | 'cyan' | null;
+    const validAccents: ('amber' | 'indigo' | 'emerald' | 'cyan')[] = ['amber', 'indigo', 'emerald', 'cyan'];
+    const initialAccent = savedAccent && validAccents.includes(savedAccent) ? savedAccent : 'amber';
+    _setAccentTheme(initialAccent);
+    document.documentElement.setAttribute('data-accent', initialAccent);
   }, []);
 
-  const setAccentTheme = (accent: AccentTheme) => {
+  const setAccentTheme = (accent: 'amber' | 'indigo' | 'emerald' | 'cyan') => {
     _setAccentTheme(accent);
     try {
       localStorage.setItem('zenith_accent', accent);
       document.documentElement.setAttribute('data-accent', accent);
     } catch (_) {}
-  };
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const nextTheme = prev === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem('zenith_theme', nextTheme);
-        if (nextTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      } catch (_) {}
-      return nextTheme;
-    });
   };
 
   const addNotification = (type: 'success' | 'error' | 'info', message: string) => {
@@ -170,8 +138,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return (
     <AppContext.Provider
       value={{
-        theme,
-        toggleTheme,
         accentTheme,
         setAccentTheme,
         isModalOpen,

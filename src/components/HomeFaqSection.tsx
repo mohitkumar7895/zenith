@@ -6,7 +6,7 @@ import { ChevronDown, HelpCircle, Phone, MessageCircle } from 'lucide-react';
 export const HOME_FAQS = [
   {
     q: 'How is project pricing and timeline decided for a custom website or app?',
-    a: 'Every project at Zenith Web Works is tailored to your exact business goals—whether you need a responsive business website, a high-converting e-commerce store, or a custom CRM platform. We provide transparent milestone quotes, free technical consultation, and 100% source code ownership. Call or WhatsApp +91 7895094129 for an instant custom estimate.',
+    a: 'Every project at Zenith Web Works is tailored to your exact business goals—whether you need a responsive business website, a high-converting e-commerce store, or a custom CRM platform. We provide transparent milestone quotes, free technical consultation, and 100% source code ownership. Call or WhatsApp +91 9193648939 for an instant custom estimate.',
   },
   {
     q: 'How fast can my business website or mobile app go live?',
@@ -18,7 +18,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Can I speak directly with the founders before starting my project?',
-    a: 'Absolutely. You can call or WhatsApp our co-founders Dhani Ram Singh (+91 7895094129) or Mohit Kumar (+91 9193648939) directly—zero middlemen. We provide a free 15-minute architecture review and roadmap tailored to your business.',
+    a: 'Absolutely. You can call or WhatsApp our co-founders Dhani Ram Singh (+91 9193648939) or Mohit Kumar (+91 9193648939) directly—zero middlemen. We provide a free 15-minute architecture review and roadmap tailored to your business.',
   },
 ];
 
@@ -106,7 +106,7 @@ export default function HomeFaqSection() {
               className="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>+91 7895094129</span>
+              <span>+91 9193648939</span>
             </a>
             <a
               href="https://wa.me/917895094129?text=Namaste%20Zenith%20team,%20mujhe%20ek%20sawal%20puchhna%20hai."

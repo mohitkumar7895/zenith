@@ -244,7 +244,7 @@ export default function ContactPage() {
                     Inquiry Sent Directly to 7895094129!
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong>{formData.fullName}</strong>. Your project requirements have been saved and dispatched directly to Founder Dhani Ram Singh at <strong>+91 7895094129</strong>. Our team will connect with you within minutes.
+                    Thank you, <strong>{formData.fullName}</strong>. Your project requirements have been saved and dispatched directly to Founder Dhani Ram Singh at <strong>+91 9193648939</strong>. Our team will connect with you within minutes.
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">

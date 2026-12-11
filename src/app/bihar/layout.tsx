@@ -6,7 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
 export const metadata: Metadata = {
   title: 'Website & Mobile App Development Company in Bihar',
   description:
-    'Top software agency in Bihar. Next.js websites, Flutter Android mobile apps, Coaching ERP, Hospital CRM & local SEO. Fast 3-7 day delivery and 100% code ownership across all 38 districts of Bihar. Call +91 7895094129.',
+    'Top software agency in Bihar. Next.js websites, Flutter Android mobile apps, Coaching ERP, Hospital CRM & local SEO. Fast 3-7 day delivery and 100% code ownership across all 38 districts of Bihar. Call +91 9193648939.',
   keywords: [
     'Website Development Company in Bihar',
     'Best App Development Company in Bihar',
