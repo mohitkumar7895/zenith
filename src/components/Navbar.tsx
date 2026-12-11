@@ -62,15 +62,6 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2.5 sm:gap-4 font-bold text-slate-700 shrink-0">
             <a
-              href="tel:+917895094129"
-              className="hover:text-emerald-400 flex items-center gap-1 transition-colors group"
-              title="Call Zenith Team (+91 7895094129)"
-            >
-              <Phone className="w-3 h-3 text-emerald-400 group-hover:rotate-12 transition-transform" />
-              <span>+91 7895094129</span>
-            </a>
-            <span className="text-slate-400">|</span>
-            <a
               href="tel:+919193648939"
               className="hover:text-blue-400 flex items-center gap-1 transition-colors group"
               title="Call Zenith Team (+91 9193648939)"
@@ -247,7 +238,7 @@ export default function Navbar() {
         {/* Mobile menu toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 text-slate-700 hover:text-black hover:bg-slate-100 rounded-lg transition-colors"
+          className="lg:hidden p-2 text-slate-700 hover:text-black hover:bg-slate-100 rounded-lg transition-colors"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
