@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Ensure proper mobile viewport handling */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply text-slate-900 bg-slate-50;
+  }
+}
+
 :root, [data-accent="amber"] {
   --background: #f8fafc;
   --foreground: #0f172a;
@@ -90,6 +101,26 @@ body {
   font-family: var(--font-sans);
   transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mobile touch optimizations */
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent horizontal scroll on mobile */
+* {
+  max-width: 100%;
+}
+
+/* Smooth touch scrolling on iOS */
+@media (max-width: 768px) {
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* Animations & Keyframes */
