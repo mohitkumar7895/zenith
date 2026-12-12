@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { AppProvider } from '@/context/AppContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import InquiryModal from '@/components/InquiryModal';
 import FloatingActions from '@/components/FloatingActions';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://zenithwebworks.in';
 
@@ -308,7 +311,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-amber-500 selection:text-black">
+      <body className={`${inter.variable} min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-amber-500 selection:text-black`}>
         <AppProvider>
           <Navbar />
           <main className="flex-1 pb-16 sm:pb-0">{children}</main>
